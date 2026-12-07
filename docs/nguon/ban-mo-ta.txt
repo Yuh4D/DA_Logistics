@@ -1,0 +1,42 @@
+﻿
+BẢN MÔ TẢ ĐỂ LÀM WEB
+1. Bối cảnh
+Đề tài: phân tích thực trạng quản trị khách hàng và đề xuất mô hình phân khúc khách hàng theo RFM kết hợp K-Means tại Công ty Cổ phần Logistics U&I. Hiện U&I đánh giá khách theo điểm CRM do Sales tự chấm (thang 1–5), chăm sóc theo lịch quý và dịp lễ, chưa dựa vào dữ liệu giao dịch. Website là công cụ để nhân viên Kinh doanh tải dữ liệu giao dịch lên, tự động phân khách thành 4 nhóm và theo dõi khách dịch chuyển nhóm qua từng quý.
+2. Người dùng
+Nhân viên KD-DVKH, CR, Trưởng phòng Kinh doanh. Họ không biết lập trình, dùng mỗi quý một lần khi rà soát khách hàng.
+3. Dữ liệu đầu vào
+File Excel, mỗi dòng là một lô hàng, gồm 6 cột: mã khách hàng, mã vận đơn, ngày hoàn thành, doanh thu thuần (chưa VAT), trạng thái, nhóm dịch vụ. Dữ liệu quý 01/09–30/11/2026 có 441 dòng của 108 khách.
+Web tự làm sạch theo 4 quy tắc: bỏ lô hủy hoặc đang xử lý (9 dòng), bỏ dòng trùng mã vận đơn (4), bỏ dòng thiếu ngày hoặc doanh thu không hợp lệ (3), bỏ mã nội bộ hoặc thử nghiệm (5 dòng, 3 mã). Khách không còn lô hợp lệ nào thì loại (5 khách). Kết quả: 420 lô, 100 khách, tổng doanh thu thuần 31,94 tỷ đồng. Web nên hiện bảng thống kê số dòng bị loại theo từng lý do.
+4. Tính RFM
+Gộp theo khách, ngày phân tích là 01/12/2026. R là số ngày từ lô hoàn thành gần nhất đến ngày phân tích, F là số lô hoàn thành trong kỳ, M là tổng doanh thu thuần trong kỳ. Ví dụ KH012: lô gần nhất 27/11 nên R = 4 ngày, F = 17 lô, M = 1.460 triệu đồng. Trung bình toàn bộ: R = 45 ngày, F = 4,2 lô, M = 319 triệu đồng.
+5. Chuẩn hóa và chọn K
+F và M lấy ln(1 + x), R giữ nguyên, sau đó cả ba biến chuẩn hóa Z-score.
+Web chạy thử K từ 2 đến 6, hiện bảng WCSS, Silhouette và hai biểu đồ Elbow, Silhouette (bảng bên dưới).
+Mặc định chọn K = 4, người dùng có thể đổi.
+Thuật toán: K-Means của scikit-learn, khởi tạo k-means++, 10 lần khởi tạo, giữ kết quả tốt nhất.
+K | WCSS | Silhouette
+2 | 172,8 | 0,52
+3 | 115,4 | 0,47
+4 | 80,1 | 0,49
+5 | 70,6 | 0,41
+6 | 63,8 | 0,38
+6. Kết quả phân nhóm (K = 4)
+Số liệu dùng để kiểm tra web chạy đúng chưa:
+Nhóm | Số KH | R TB | F TB | M TB (tỷ) | Tỷ trọng DT
+Khách hàng chiến lược | 13 | 6 | 13,0 | 1,20 | 48,8%
+Khách hàng trung thành tiềm năng | 26 | 18 | 5,0 | 0,41 | 33,4%
+Khách hàng có nguy cơ rời bỏ | 27 | 49 | 2,6 | 0,16 | 13,5%
+Khách hàng ít hoạt động | 34 | 76 | 1,5 | 0,04 | 4,3%
+K-Means chỉ cho số cụm, không cho tên. Web cần quy tắc đặt tên cố định, ví dụ sắp xếp các cụm theo M trung bình từ cao xuống thấp rồi gán 4 tên trên theo thứ tự.
+7. Màn hình hiển thị
+Bảng khách hàng kèm R, F, M và nhãn nhóm, có lọc theo nhóm và xuất ra Excel.
+Bảng đặc điểm từng nhóm như bảng trên.
+Biểu đồ tỷ lệ khách và tỷ trọng doanh thu theo nhóm.
+Gợi ý chăm sóc cho từng nhóm (do nhóm báo cáo viết, không phải web tự sinh): chiến lược thì có người phụ trách riêng và họp định kỳ; trung thành tiềm năng thì chào bán chéo, ưu đãi theo sản lượng; nguy cơ rời bỏ thì liên hệ tìm nguyên nhân, tái kích hoạt; ít hoạt động thì liên hệ chi phí thấp qua email.
+8. Theo dõi theo kỳ
+Mỗi quý lưu một kỳ riêng trong cơ sở dữ liệu, không ghi đè kỳ cũ. Mỗi khách có mã định danh duy nhất, kèm tên doanh nghiệp, mã số thuế, nhân viên phụ trách, R, F, M và nhóm.
+Bảng so sánh R, F, M trung bình giữa kỳ này và kỳ trước.
+Ma trận dịch chuyển nhóm: hàng là nhóm kỳ trước, cột là nhóm kỳ này.
+Danh sách khách đổi nhóm, kèm nhóm hai kỳ, chỉ số biến động và nhân viên phụ trách.
+Ô ghi phản hồi sau khi nhân viên liên hệ khách.
+

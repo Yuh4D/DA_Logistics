@@ -1,0 +1,881 @@
+{
+  "meta": {
+    "phien_ban": 1,
+    "tao_luc": "2026-12-07T23:28:27+07:00",
+    "nguon": "data/du-lieu-mau-Q2-2026.xlsx",
+    "sha256_nguon": "a52e6bb733c6253930f224a8c45fd1ee4f9aa553e3f8c5081c8571cb63e49454",
+    "ky_bao_cao": "Q2/2026",
+    "ngay_phan_tich": "2026-06-30",
+    "khoang_du_lieu": "2026-04-01 .. 2026-06-30",
+    "ghi_chu": "Sinh tu workbook, khong nhap tay. verify_golden.py kiem tra lai."
+  },
+  "lam_sach": {
+    "tong_dong_tho": 441,
+    "dong_hop_le": 420,
+    "dong_bi_loai": 21,
+    "theo_ly_do": {
+      "Hợp lệ": 420,
+      "Không phát sinh lô hợp lệ trong kỳ": 19,
+      "Loại khi làm sạch (Chưa hoàn tất)": 1,
+      "Loại khi làm sạch (Đơn hủy)": 1
+    },
+    "khach_hang_co_dong_tho": 119,
+    "khach_hang_phan_cum": 100,
+    "khach_hang_khong_phan_cum": 21,
+    "danh_sach_khong_phan_cum": [
+      "KH103",
+      "KH104",
+      "KH105",
+      "KH106",
+      "KH107",
+      "KH108",
+      "KH109",
+      "KH110",
+      "KH111",
+      "KH112",
+      "KH113",
+      "KH114",
+      "KH115",
+      "KH116",
+      "KH117",
+      "KH118",
+      "KH119",
+      "KH120",
+      "KH121",
+      "KH101",
+      "KH102"
+    ]
+  },
+  "tong_hop": {
+    "so_khach_phan_cum": 100,
+    "tong_lo_hop_le": 420,
+    "tong_doanh_thu_vnd": 31940000000,
+    "r_tb": 38.15,
+    "f_tb": 4.2,
+    "m_tb_vnd": 319400000,
+    "tong_lo_tho_khai_bao": 441,
+    "doanh_thu_lam_tron_ty": 31.94
+  },
+  "nhom_workbook": [
+    {
+      "ten": "Khách hàng trung thành tiềm năng",
+      "so_kh": 28,
+      "r_tb": 21.29,
+      "f_tb": 5.86,
+      "m_tb": 399985714,
+      "doanh_thu": 11199600000,
+      "ty_trong_dt_pct": 35.06
+    },
+    {
+      "ten": "Khách hàng chiến lược",
+      "so_kh": 12,
+      "r_tb": 9.5,
+      "f_tb": 6.0,
+      "m_tb": 900700000,
+      "doanh_thu": 10808400000,
+      "ty_trong_dt_pct": 33.84
+    },
+    {
+      "ten": "Khách hàng có nguy cơ rời bỏ",
+      "so_kh": 27,
+      "r_tb": 66.48,
+      "f_tb": 3.78,
+      "m_tb": 217303704,
+      "doanh_thu": 5867200000,
+      "ty_trong_dt_pct": 18.37
+    },
+    {
+      "ten": "Khách hàng ít hoạt động",
+      "so_kh": 33,
+      "r_tb": 39.7,
+      "f_tb": 2.48,
+      "m_tb": 123175758,
+      "doanh_thu": 4064800000,
+      "ty_trong_dt_pct": 12.73
+    }
+  ],
+  "nhom_bao_cao_chuong3": [
+    {
+      "ten": "Khách hàng chiến lược",
+      "so_kh": 13,
+      "r_tb": 6,
+      "f_tb": 13.0,
+      "m_tb_ty": 1.2,
+      "ty_trong_dt_pct": 48.8
+    },
+    {
+      "ten": "Khách hàng trung thành tiềm năng",
+      "so_kh": 26,
+      "r_tb": 18,
+      "f_tb": 5.0,
+      "m_tb_ty": 0.41,
+      "ty_trong_dt_pct": 33.4
+    },
+    {
+      "ten": "Khách hàng có nguy cơ rời bỏ",
+      "so_kh": 27,
+      "r_tb": 49,
+      "f_tb": 2.6,
+      "m_tb_ty": 0.16,
+      "ty_trong_dt_pct": 13.5
+    },
+    {
+      "ten": "Khách hàng ít hoạt động",
+      "so_kh": 34,
+      "r_tb": 76,
+      "f_tb": 1.5,
+      "m_tb_ty": 0.04,
+      "ty_trong_dt_pct": 4.3
+    }
+  ],
+  "so_voi_bao_cao": {
+    "khop": false,
+    "ly_do": "Bang 4 nhom trong bao cao chuong 3 (13/26/27/34) khong trung voi workbook (12/28/27/33). Xem 06_KNOWN_ISSUES KI-01."
+  },
+  "phuong_phap_diem_0_100": {
+    "diem_r": "(maxR - R) / (maxR - minR) * 100",
+    "diem_f": "(F - minF) / (maxF - minF) * 100",
+    "diem_m": "(ln(M) - min lnM) / (max lnM - min lnM) * 100",
+    "diem_tong_hop": "0.30*diem_r + 0.35*diem_f + 0.35*diem_m",
+    "da_kiem_chung": true,
+    "do_lech_toi_da": 0.07
+  },
+  "phuong_phap_phan_cum": {
+    "dac_trung": "3 diem 0-100 (diem_r, diem_f, diem_m)",
+    "chuan_hoa": "StandardScaler (z-score)",
+    "thuat_toan": "KMeans(n_clusters=4, init='k-means++', n_init=10, random_state=<chot>)",
+    "dat_ten": "sap xep cum theo M trung binh giam dan, gan 4 ten theo thu tu",
+    "trang_thai": "chua_tai_lap_tuyet_doi",
+    "ari_so_voi_workbook": 0.9402,
+    "co_nhom_khop": true,
+    "ghi_chu": "Co nhom khop chinh xac 12/27/28/33; 3 khach hang o bien bi lech so voi workbook. random_state chua duoc chot."
+  },
+  "khach_hang": [
+    {
+      "ma": "KH001",
+      "r": 5,
+      "f": 7,
+      "m": 1150700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH002",
+      "r": 8,
+      "f": 6,
+      "m": 1100700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH003",
+      "r": 4,
+      "f": 8,
+      "m": 970700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH004",
+      "r": 11,
+      "f": 6,
+      "m": 1030700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH005",
+      "r": 6,
+      "f": 6,
+      "m": 910700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH006",
+      "r": 9,
+      "f": 7,
+      "m": 840700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH007",
+      "r": 12,
+      "f": 6,
+      "m": 890700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH008",
+      "r": 7,
+      "f": 6,
+      "m": 810700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH009",
+      "r": 14,
+      "f": 5,
+      "m": 830700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH010",
+      "r": 10,
+      "f": 5,
+      "m": 770700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH011",
+      "r": 13,
+      "f": 5,
+      "m": 740700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH012",
+      "r": 15,
+      "f": 5,
+      "m": 760700000,
+      "nhom": "Khách hàng chiến lược"
+    },
+    {
+      "ma": "KH013",
+      "r": 13,
+      "f": 6,
+      "m": 460700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH014",
+      "r": 16,
+      "f": 7,
+      "m": 410700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH015",
+      "r": 29,
+      "f": 5,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH016",
+      "r": 26,
+      "f": 7,
+      "m": 460700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH017",
+      "r": 16,
+      "f": 5,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH018",
+      "r": 34,
+      "f": 4,
+      "m": 460700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH019",
+      "r": 19,
+      "f": 6,
+      "m": 460700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH020",
+      "r": 24,
+      "f": 6,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH021",
+      "r": 16,
+      "f": 6,
+      "m": 460700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH022",
+      "r": 11,
+      "f": 6,
+      "m": 410700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH023",
+      "r": 15,
+      "f": 6,
+      "m": 410700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH024",
+      "r": 10,
+      "f": 7,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH025",
+      "r": 31,
+      "f": 4,
+      "m": 510700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH026",
+      "r": 13,
+      "f": 7,
+      "m": 460700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH027",
+      "r": 10,
+      "f": 7,
+      "m": 460700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH028",
+      "r": 14,
+      "f": 5,
+      "m": 360700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH029",
+      "r": 23,
+      "f": 7,
+      "m": 460700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH030",
+      "r": 19,
+      "f": 7,
+      "m": 410700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH031",
+      "r": 15,
+      "f": 4,
+      "m": 510700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH032",
+      "r": 28,
+      "f": 5,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH033",
+      "r": 26,
+      "f": 6,
+      "m": 510700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH034",
+      "r": 23,
+      "f": 5,
+      "m": 510700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH035",
+      "r": 27,
+      "f": 7,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH036",
+      "r": 34,
+      "f": 5,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH037",
+      "r": 31,
+      "f": 5,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH038",
+      "r": 11,
+      "f": 5,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH039",
+      "r": 30,
+      "f": 7,
+      "m": 310700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH040",
+      "r": 32,
+      "f": 7,
+      "m": 360700000,
+      "nhom": "Khách hàng trung thành tiềm năng"
+    },
+    {
+      "ma": "KH041",
+      "r": 49,
+      "f": 5,
+      "m": 280700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH042",
+      "r": 64,
+      "f": 3,
+      "m": 170700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH043",
+      "r": 47,
+      "f": 4,
+      "m": 230700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH044",
+      "r": 78,
+      "f": 5,
+      "m": 230700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH045",
+      "r": 73,
+      "f": 5,
+      "m": 170700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH046",
+      "r": 79,
+      "f": 3,
+      "m": 230700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH047",
+      "r": 65,
+      "f": 5,
+      "m": 260700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH048",
+      "r": 71,
+      "f": 3,
+      "m": 230700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH049",
+      "r": 62,
+      "f": 4,
+      "m": 200700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH050",
+      "r": 83,
+      "f": 3,
+      "m": 230700000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH051",
+      "r": 83,
+      "f": 2,
+      "m": 170600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH052",
+      "r": 55,
+      "f": 5,
+      "m": 230600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH053",
+      "r": 72,
+      "f": 4,
+      "m": 170600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH054",
+      "r": 75,
+      "f": 4,
+      "m": 280600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH055",
+      "r": 80,
+      "f": 3,
+      "m": 170600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH056",
+      "r": 46,
+      "f": 4,
+      "m": 230600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH057",
+      "r": 81,
+      "f": 5,
+      "m": 280600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH058",
+      "r": 76,
+      "f": 4,
+      "m": 170600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH059",
+      "r": 49,
+      "f": 4,
+      "m": 260600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH060",
+      "r": 78,
+      "f": 5,
+      "m": 230600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH061",
+      "r": 82,
+      "f": 2,
+      "m": 230600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH062",
+      "r": 63,
+      "f": 3,
+      "m": 200600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH063",
+      "r": 65,
+      "f": 4,
+      "m": 200600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH064",
+      "r": 54,
+      "f": 4,
+      "m": 170600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH065",
+      "r": 55,
+      "f": 3,
+      "m": 200600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH066",
+      "r": 49,
+      "f": 3,
+      "m": 170600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH067",
+      "r": 61,
+      "f": 3,
+      "m": 260600000,
+      "nhom": "Khách hàng có nguy cơ rời bỏ"
+    },
+    {
+      "ma": "KH068",
+      "r": 46,
+      "f": 3,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH069",
+      "r": 55,
+      "f": 1,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH070",
+      "r": 31,
+      "f": 3,
+      "m": 145600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH071",
+      "r": 44,
+      "f": 3,
+      "m": 145600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH072",
+      "r": 49,
+      "f": 3,
+      "m": 145600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH073",
+      "r": 29,
+      "f": 2,
+      "m": 105600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH074",
+      "r": 36,
+      "f": 2,
+      "m": 105600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH075",
+      "r": 34,
+      "f": 3,
+      "m": 120600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH076",
+      "r": 28,
+      "f": 3,
+      "m": 145600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH077",
+      "r": 27,
+      "f": 2,
+      "m": 145600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH078",
+      "r": 25,
+      "f": 2,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH079",
+      "r": 61,
+      "f": 3,
+      "m": 145600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH080",
+      "r": 58,
+      "f": 2,
+      "m": 105600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH081",
+      "r": 19,
+      "f": 3,
+      "m": 105600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH082",
+      "r": 23,
+      "f": 3,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH083",
+      "r": 26,
+      "f": 3,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH084",
+      "r": 26,
+      "f": 3,
+      "m": 145600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH085",
+      "r": 53,
+      "f": 2,
+      "m": 90600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH086",
+      "r": 49,
+      "f": 2,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH087",
+      "r": 49,
+      "f": 3,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH088",
+      "r": 24,
+      "f": 2,
+      "m": 105600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH089",
+      "r": 36,
+      "f": 3,
+      "m": 90600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH090",
+      "r": 19,
+      "f": 2,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH091",
+      "r": 41,
+      "f": 2,
+      "m": 105600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH092",
+      "r": 51,
+      "f": 2,
+      "m": 90600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH093",
+      "r": 60,
+      "f": 3,
+      "m": 90600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH094",
+      "r": 57,
+      "f": 2,
+      "m": 120600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH095",
+      "r": 54,
+      "f": 3,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH096",
+      "r": 60,
+      "f": 2,
+      "m": 120600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH097",
+      "r": 18,
+      "f": 3,
+      "m": 105600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH098",
+      "r": 33,
+      "f": 2,
+      "m": 120600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH099",
+      "r": 58,
+      "f": 3,
+      "m": 135600000,
+      "nhom": "Khách hàng ít hoạt động"
+    },
+    {
+      "ma": "KH100",
+      "r": 31,
+      "f": 2,
+      "m": 105600000,
+      "nhom": "Khách hàng ít hoạt động"
+    }
+  ],
+  "theo_doi_lien_ky": [
+    {
+      "ma": "KH101",
+      "ten": "Công ty TNHH Xuất nhập khẩu Nam Việt",
+      "nhom_q1": "Khách hàng ít hoạt động",
+      "nhan_vien": "Nguyễn Minh Anh",
+      "lan_cuoi": "2026-01-18",
+      "r": 163
+    },
+    {
+      "ma": "KH102",
+      "ten": "Công ty TNHH Logistics Hòa Bình",
+      "nhom_q1": "Khách hàng trung thành tiềm năng",
+      "nhan_vien": "Phạm Đức Thắng",
+      "lan_cuoi": "2026-02-05",
+      "r": 145
+    },
+    {
+      "ma": "KH103",
+      "ten": "Công ty CP Thương mại Tây Đô",
+      "nhom_q1": "Khách hàng ít hoạt động",
+      "nhan_vien": "Trần Quốc Bảo",
+      "lan_cuoi": "2026-01-29",
+      "r": 152
+    }
+  ]
+}

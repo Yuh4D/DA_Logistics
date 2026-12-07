@@ -1,0 +1,177 @@
+﻿
+3.2.1. Cơ sở xây dựng giải pháp
+a) Cơ sở từ thực trạng quản trị khách hàng tại công ty
+Kết quả phân tích ở Chương 2 cho thấy Phòng Kinh doanh đã vận hành quy trình chăm sóc khách hàng QT05/KD gồm 06 bước và đánh giá khách hàng theo khung CRM với 07 tiêu chí, chấm theo thang điểm từ 1 đến 5. Phần phân tích thực trạng ở chương 2 giúp nhận diện hai nhóm rủi ro chính trong quản trị khách hàng tại công ty.
+Rủi ro 1: Rủi ro trong đánh giá và phân loại khách hàng. Điểm CRM do nhân viên kinh doanh tự chấm dựa trên nhận định về mức độ hợp tác, tiềm năng và độ tin cậy, nên cùng một khách hàng có thể nhận điểm khác nhau khi do người khác đánh giá và ít được cập nhật theo biến động giao dịch thực tế. Trong khi đó, 441 bản ghi lô hàng của 108 khách hàng trong quý gần nhất (01/09/2026 – 30/11/2026) chưa được khai thác để làm căn cứ phân loại. Công ty khó nhận ra khách hàng nào quan trọng thật sự và khách hàng đang giảm hoạt động. Theo số liệu thống kê tại công ty Cổ phần U&I Logistics, khoảng 13% khách hàng tạo ra gần một nửa doanh thu của quý, còn khoảng 34% khách hàng chỉ phát sinh 1–2 lô hàng, nhưng việc phân loại các nhóm này chưa được xác lập bằng chỉ số định lượng.
+Rủi ro 2: Rủi ro trong theo dõi, triển khai và đánh giá hoạt động chăm sóc khách hàng. Do chưa có phân nhóm rõ ràng, kế hoạch chăm sóc ở các bước triển khai của quy trình QT05/KD được áp dụng tương đối đồng đều cho cả 06 nhóm dịch vụ, chưa phân hóa theo giá trị và tình trạng của từng nhóm khách hàng. Việc theo dõi phụ thuộc vào ghi chép của từng nhân viên nên khó phát hiện sớm khách hàng có dấu hiệu rời bỏ. Theo số liệu thống kê tại công ty Cổ phần U&I Logistics, trong 48 khách hàng đã từ 45 ngày trở lên chưa phát sinh lô hàng mới, có 33 khách hàng (69%) không có lần liên hệ chăm sóc nào được ghi nhận trong 60 ngày gần nhất. Việc đánh giá kết quả chăm sóc cũng chủ yếu dựa trên tổng doanh thu, chưa đo được sự dịch chuyển của từng nhóm khách hàng qua các kỳ, nên công ty chưa biết các hoạt động chăm sóc đã thực sự giữ chân hoặc nâng giá trị khách hàng hay chưa.
+ Phân loại thiếu căn cứ dẫn đến chăm sóc không đúng đối tượng, và việc theo dõi, đánh giá kém khiến sai lệch ban đầu không được phát hiện sớm để điều chỉnh. Vì vậy công ty cần một cơ chế phân nhóm dựa trên dữ liệu giao dịch, có thể lặp lại và cập nhật định kỳ. Mô hình RFM cung cấp bộ chỉ số hành vi từ dữ liệu sẵn có, còn K-Means tự động gom khách hàng thành các nhóm đồng nhất mà không cần đặt ngưỡng thủ công, cho phép so sánh kết quả giữa các kỳ.
+b) Mô hình RFM và thuật toán K-Means
+Mô hình RFM phân tích hành vi khách hàng qua ba chỉ số (Hughes, 1994): Recency (R) là số ngày kể từ lô hàng hoàn thành gần nhất đến ngày phân tích; Frequency (F) là số lô hàng hoàn thành trong kỳ; Monetary (M) là tổng doanh thu thuần từ khách hàng trong kỳ (chưa gồm VAT). Trong logistics B2B, nhịp độ phát sinh lô hàng phản ánh rõ mức độ gắn bó: một khách hàng vốn có lô hàng hằng tháng mà im lặng trên 45 ngày là tín hiệu rời bỏ sớm. Giải pháp lấy kỳ phân tích là một quý để phù hợp chu kỳ rà soát của Phòng Kinh doanh và để so sánh dịch chuyển giữa các quý ở mục 3.2.4.
+K-Means (MacQueen, 1967) chia n khách hàng thành K cụm sao cho tổng bình phương khoảng cách từ các điểm đến tâm cụm (WCSS) là nhỏ nhất, bằng cách lặp lại hai bước: gán mỗi khách hàng vào cụm có tâm gần nhất, rồi tính lại tâm cụm cho đến khi hội tụ. Giải pháp chọn K-Means vì phù hợp quy mô dữ liệu vài trăm khách hàng trở xuống, kết quả dễ diễn giải (tâm cụm là giá trị R, F, M trung bình của nhóm) và dễ tích hợp vào website nhờ có sẵn trong thư viện scikit-learn (Pedregosa et al., 2011).
+3.2.2. Quy trình xử lý và phân tích dữ liệu khách hàng
+a) Thu thập và chuẩn bị dữ liệu
+Dữ liệu được trích xuất từ hệ thống quản lý vận đơn và phần mềm kế toán dưới dạng tệp Excel cho quý gần nhất (01/09/2026 – 30/11/2026), mỗi dòng là một lô hàng gồm: mã khách hàng, mã vận đơn, ngày hoàn thành, doanh thu thuần, trạng thái và nhóm dịch vụ. Dữ liệu thô có 441 bản ghi của 108 khách hàng. Quá trình làm sạch loại 9 bản ghi hủy hoặc đang xử lý, 4 bản ghi trùng mã vận đơn, 3 bản ghi thiếu ngày hoặc doanh thu không hợp lệ và 5 bản ghi của 3 mã khách hàng nội bộ, thử nghiệm; 5 khách hàng không còn lô hàng hợp lệ nào trong kỳ nên không đưa vào phân tích. Kết quả còn 420 lô hàng của 100 khách hàng, tổng doanh thu thuần 31,94 tỷ đồng, khớp với báo cáo kế toán (chênh lệch dưới 0,5%).
+b) Tính toán các chỉ số RFM
+Dữ liệu được gộp theo khách hàng với ngày phân tích 01/12/2026. Ví dụ, KH012 có lô hàng gần nhất ngày 27/11/2026 nên R = 4 ngày, F = 17 lô, M = 1.460 triệu đồng. Trên toàn bộ 100 khách hàng, R trung bình là 45 ngày, F là 4,2 lô, M là 319 triệu đồng. F và M có trung bình cao hơn trung vị (F: 4,2 so với 3; M: 319 so với 140 triệu đồng), cho thấy phân phối lệch phải do một số khách hàng rất lớn, vì vậy cần chuẩn hóa ở bước tiếp theo.
+c) Chuẩn hóa dữ liệu và lựa chọn số cụm K
+Chuẩn hóa: K-Means dùng khoảng cách Euclid nên các biến khác đơn vị sẽ làm sai lệch kết quả (M tính bằng triệu đồng lấn át F tính bằng số lô). Nghiên cứu biến đổi logarit ln(1 + x) cho F và M để giảm độ lệch phải; R phân bố khá cân đối trong khoảng 1–91 ngày nên không cần biến đổi. Sau đó cả ba biến được chuẩn hóa Z-score.
+Chọn K: Nghiên cứu thử K từ 2 đến 6 và đánh giá bằng phương pháp Elbow (Thorndike, 1953) và hệ số Silhouette (Rousseeuw, 1987), kết quả ở Bảng 3.1 và Hình 3.1.
+Bảng 3.1. Kết quả đánh giá các giá trị K (số liệu giả định)
+K
+ | WCSS
+ | Mức giảm so với K trước
+ | Silhouette
+ | 
+2
+ | 172,8
+ | 42,4%
+ | 0,52
+ | 
+3
+ | 115,4
+ | 33,2%
+ | 0,47
+ | 
+4
+ | 80,1
+ | 30,6%
+ | 0,49
+ | 
+5
+ | 70,6
+ | 11,9%
+ | 0,41
+ | 
+6
+ | 63,8
+ | 9,6%
+ | 0,38
+ | 
+Ghi chú: mức giảm của K = 2 tính so với K = 1 (WCSS = 300 = 3 × 100 do dữ liệu đã chuẩn hóa).
+WCSS giảm mạnh đến K = 4 rồi chậm hẳn lại, nên điểm khuỷu nằm tại K = 4. Silhouette tại K = 4 đạt 0,49, cao hơn K = 3 và ở mức chấp nhận được (Kaufman & Rousseeuw, 1990), cho thấy các cụm có tách biệt nhưng chưa thật rõ, phù hợp với đặc điểm dữ liệu giao dịch liên tục. K = 2 có Silhouette cao hơn nhưng chỉ tách được “khách tốt” và “khách còn lại”, quá thô để xây dựng chính sách chăm sóc. Bốn nhóm cũng phù hợp với năng lực của Phòng Kinh doanh. Vì vậy giải pháp chọn K = 4.
+d) Thực hiện phân nhóm bằng K-Means
+Thuật toán chạy với K = 4, khởi tạo k-means++ (Arthur & Vassilvitskii, 2007), lặp 10 lần khởi tạo và giữ kết quả tốt nhất, hội tụ sau 9 vòng. Kết quả phân nhóm được trình bày ở Bảng 3.2 và Hình 3.2.
+Bảng 3.2. Đặc điểm các nhóm khách hàng sau phân cụm (số liệu giả định)
+Cụm
+ | Tên nhóm
+ | Số KH (tỷ lệ)
+ | R TB (ngày)
+ | F TB (lô)
+ | M TB (tỷ đồng)
+ | Tỷ trọng doanh thu
+ | 
+1
+ | Khách hàng chiến lược
+ | 13 (13,0%)
+ | 6
+ | 13,0
+ | 1,20
+ | 48,8%
+ | 
+2
+ | Khách hàng trung thành tiềm năng
+ | 26 (26,0%)
+ | 18
+ | 5,0
+ | 0,41
+ | 33,4%
+ | 
+3
+ | Khách hàng có nguy cơ rời bỏ
+ | 27 (27,0%)
+ | 49
+ | 2,6
+ | 0,16
+ | 13,5%
+ | 
+4
+ | Khách hàng ít hoạt động
+ | 34 (34,0%)
+ | 76
+ | 1,5
+ | 0,04
+ | 4,3%
+ | 
+ 
+ | Tổng
+ | 100
+ |  
+ | 4,2
+ |  
+ | 100%
+ | 
+Hình 3.1. Tỷ lệ khách hàng và tỷ trọng doanh thu theo từng nhóm
+
+Hàm ý quản trị của từng nhóm:
+•  	Cụm 1: quản lý như khách hàng trọng điểm, có cán bộ phụ trách riêng, họp đánh giá định kỳ và ưu tiên chào bán thêm dịch vụ trong 06 nhóm dịch vụ.
+•  	Cụm 2: có dư địa tăng trưởng lớn nhất; nếu chuyển được 5 khách hàng lên mức của cụm 1, doanh thu có thể tăng khoảng 3,95 tỷ đồng mỗi quý (xấp xỉ 12% doanh thu kỳ; ước tính minh họa), nên áp dụng chào bán chéo và ưu đãi theo sản lượng.
+•  	Cụm 3: can thiệp sớm bằng cách liên hệ tìm nguyên nhân giảm giao dịch và triển khai chương trình tái kích hoạt.
+•  	Cụm 4: duy trì liên hệ chi phí thấp (email, bản tin dịch vụ), chỉ chăm sóc sâu khi có tín hiệu quay lại.
+ Điểm CRM hiện tại của cụm 1 trung bình 4,3 và cụm 4 là 2,1 trong thang 5, phân cụm khá khớp với đánh giá chuyên môn. Có 5 khách hàng được chấm CRM từ 4 trở lên nhưng thuộc cụm 3, cần Phòng Kinh doanh rà soát. Qua rà soát, khoảng 88% khách hàng được xác nhận là xếp nhóm phù hợp. Kết quả cuối cùng là bảng khách hàng kèm R, F, M và nhãn nhóm, xuất được ra Excel.
+3.2.4. Theo dõi sự thay đổi hành vi giao dịch của khách hàng
+Sau khi phân nhóm bằng mô hình RFM kết hợp K-Means, kết quả phân nhóm cần được lưu lại và cập nhật theo từng quý để bộ phận Kinh doanh nhận biết khách hàng đang tăng, giảm hay duy trì mức độ giao dịch. Nếu chỉ phân nhóm tại một thời điểm, rất khó biết khách hàng nào đang gia tăng nhu cầu và khách hàng nào có dấu hiệu suy giảm. Theo quý cũng hợp với nhịp chăm sóc hiện tại của Công ty, vì kế hoạch chăm sóc được lập theo quý với khoảng 6 lần chăm sóc mỗi khách hàng. Vì vậy, nhóm đề xuất ba nội dung: lưu trữ kết quả phân nhóm, so sánh các chỉ số RFM và theo dõi sự dịch chuyển giữa các nhóm khách hàng.
+a) Lưu trữ kết quả phân nhóm theo từng kỳ
+Sau mỗi lần phân tích, hệ thống Web AI lưu điểm RFM và nhóm khách hàng vào cơ sở dữ liệu để so sánh giữa các kỳ. Dữ liệu đầu vào được gom từ CRM, ONP, WMS, TMS và phần mềm kế toán (mục 2.2.1); do CRM chưa lưu lịch sử giao dịch nên vẫn phải gom từ nhiều nguồn mới tính toán được. Mỗi khách hàng được gắn một mã định danh duy nhất, kèm tên doanh nghiệp, mã số thuế, nhân viên phụ trách, ngày giao dịch gần nhất, số lần dùng dịch vụ, tổng giá trị giao dịch, điểm RFM và cách gắn mã thống nhất như vậy là để khắc phục hạn chế "mã định danh khách hàng chưa thống nhất" đã nêu ở mục 2.1.3 và 2.2.1.. Ví dụ, kỳ Q1 có 97 khách hàng phát sinh giao dịch, đúng bằng số hồ sơ trong CRM; sang Q2, khi dữ liệu được cập nhật, kết quả được ghi thành kỳ riêng, không ghi đè dữ liệu Q1, và khách hàng không phát sinh giao dịch vẫn được giữ lại để theo dõi. Nhờ đó, nhân viên KD-DVKH xem được nhóm của từng khách hàng theo từng kỳ và chủ động rà soát khách hàng thay đổi về tần suất hoặc giá trị giao dịch.
+b) So sánh các chỉ số RFM giữa các kỳ
+Bên cạnh việc lưu trữ kết quả, hệ thống Web AI dự kiến hỗ trợ so sánh ba chỉ số RFM giữa kỳ hiện tại và kỳ trước, gồm Recency (R) là khoảng thời gian từ lần giao dịch gần nhất, Frequency (F) là số lần khách hàng sử dụng dịch vụ và Monetary (M) là tổng giá trị giao dịch. Đối chiếu ba chỉ số này giúp nhận biết khách hàng đang tăng, giảm hay duy trì mức độ giao dịch. Bảng dưới đây minh họa điểm RFM trung bình giữa Q1 và Q2; điểm R được quy đổi theo hướng điểm càng cao thì giao dịch càng gần thời điểm đánh giá, nên cả ba chỉ số đều được quy về hướng điểm cao hơn là tích cực hơn, đúng như cách quy đổi ở mục 3.2.3.
+Chỉ số
+ | Q1
+ | Q2
+ | Chênh lệch
+ | 
+R
+ | 75
+ | 78
+ | 3
+ | 
+F
+ | 70
+ | 73
+ |  | 
+M
+ | 68
+ | 72
+ | 4
+ | 
+Bảng 3.x. Minh họa kết quả so sánh điểm RFM giữa Q1 và Q2
+Nguồn: Nhóm tự giả định số liệu để minh họa.
+Điểm trung bình của cả ba chỉ số đều tăng trong Q2, cho thấy nhóm khách hàng được theo dõi giao dịch gần hơn, tần suất và giá trị giao dịch được cải thiện, song kết quả trung bình chỉ phản ánh xu hướng chung. Ở cấp từng khách hàng, hệ thống có thể ghi nhận các trường hợp cần chú ý, chẳng hạn một khách hàng giảm từ 8 lần sử dụng dịch vụ trong Q1 xuống còn 5 lần trong Q2, đồng thời số ngày kể từ lần giao dịch gần nhất tăng từ 20 lên 48 ngày; đây là dấu hiệu tần suất giao dịch giảm và thời gian không phát sinh giao dịch kéo dài hơn, cần được nhân viên phụ trách kiểm tra lịch sử giao dịch và chủ động liên hệ.
+c) Theo dõi sự thay đổi nhóm khách hàng
+Ngoài việc so sánh từng chỉ số, hệ thống Web AI dự kiến đối chiếu kết quả phân nhóm giữa hai kỳ liên tiếp để xác định khách hàng duy trì nhóm cũ hay chuyển sang nhóm khác. Kết quả được thể hiện bằng ma trận dịch chuyển, trong đó hàng là nhóm khách hàng ở kỳ trước và cột là nhóm ở kỳ hiện tại.
+Nhóm khách hàng Q1
+ | Ưu tú (Q2)
+ | Tiềm năng (Q2)
+ | Phổ thông (Q2)
+ | Tổng Q1
+ | 
+Ưu tú
+ | 30
+ | 5
+ | 1
+ | 36
+ | 
+Tiềm năng
+ | 6
+ | 34
+ | 5
+ | 45
+ | 
+Phổ thông
+ | 1
+ | 5
+ | 13
+ | 19
+ | 
+Tổng Q2
+ | 37
+ | 44
+ | 19
+ | 100
+ | 
+ 
+Bảng 3.x. Ma trận minh họa sự dịch chuyển nhóm khách hàng từ Q1 sang Q2
+
+ Nguồn: Nhóm tự giả định số liệu để minh họa.
+Từ ma trận trên, 75 khách hàng (khoảng 77%) duy trì nhóm cũ, 12 khách hàng (khoảng 12%) chuyển sang nhóm có mức độ hoạt động tích cực hơn và 10 khách hàng (khoảng 10%) chuyển sang nhóm thấp hơn. Với nhóm tăng, nhân viên phụ trách duy trì quan hệ và tìm hiểu khả năng mở rộng sang dịch vụ logistics khác; với nhóm giảm, cần ưu tiên kiểm tra lịch sử giao dịch và liên hệ để tìm hiểu nguyên nhân. Hệ thống có thể tổng hợp danh sách khách hàng thay đổi nhóm, kèm nhóm ở kỳ trước, nhóm ở kỳ hiện tại, các chỉ số RFM biến động và nhân viên phụ trách. Phần phản hồi sau khi liên hệ được ghi vào hồ sơ khách hàng, bổ sung cho bước 6 của quy trình QT05/KD vốn chưa quy định rõ đơn vị tiếp nhận và trách nhiệm phối hợp.
+Nhìn chung, ba nội dung trên giúp bộ phận Kinh doanh nhận biết rõ thay đổi trong hành vi giao dịch để xác định nhóm khách hàng cần ưu tiên chăm sóc, duy trì quan hệ với nhóm ổn định và chủ động hỗ trợ khách hàng có dấu hiệu suy giảm. Đây cũng là cách khắc phục hai hạn chế đã nêu ở mục 2.1.3: quy trình chưa quy định chu kỳ cập nhật dữ liệu và chưa quy định cách dùng lại dữ liệu sau khi chăm sóc.
+

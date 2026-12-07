@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>U&amp;I Logistics — Phân khúc khách hàng RFM · Bản mẫu giao diện</title>
+<style>
+  :root{
+    --paper:#F3F5F4;
+    --surface:#FFFFFF;
+    --ink:#0F1D1C;
+    --muted:#5D6F6C;
+    --faint:#8A9895;
+    --line:#DDE4E2;
+    --line-strong:#C4CFCC;
+    --brand:#14544E;
+    --brand-dark:#0C3B37;
+    --brand-soft:#E7EEEB;
+    --s1:#14544E;
+    --s2:#4F7D6E;
+    --s3:#B98432;
+    --s4:#8D96A3;
+    --pos:#1E6B45;
+    --neg:#A33A32;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --radius:4px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    font-size:14px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  a{color:var(--brand)}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:2px}
+
+  /* ---------- shell ---------- */
+  .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+
+  .rail{
+    background:var(--brand-dark);
+    color:#DCE7E4;
+    display:flex;flex-direction:column;
+    padding:22px 16px 18px;
+    position:sticky;top:0;height:100vh;
+  }
+  .wordmark{display:flex;align-items:baseline;gap:8px;padding:0 8px 18px}
+  .wordmark b{font-family:var(--serif);font-size:21px;letter-spacing:.01em;color:#fff;font-weight:600}
+  .wordmark span{font-size:11px;color:#93ABA6;letter-spacing:.02em}
+  .rail nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+  .rail nav button{
+    appearance:none;border:0;background:transparent;color:#C6D6D2;
+    text-align:left;font:inherit;font-size:13.5px;
+    padding:8px 10px;border-radius:var(--radius);cursor:pointer;
+  }
+  .rail nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail nav button[aria-current="true"]{
+    background:rgba(255,255,255,.10);color:#fff;
+    box-shadow:inset 2px 0 0 #7FB8AC;
+  }
+  .rail .period{
+    margin-top:auto;border-top:1px solid rgba(255,255,255,.12);
+    padding:14px 10px 0;font-size:12px;color:#A9C0BB;line-height:1.6;
+  }
+  .rail .period strong{display:block;color:#fff;font-size:13px;font-weight:600}
+  .rail .stamp{
+    margin-top:12px;font-size:10.5px;color:#7F9893;
+    border:1px dashed rgba(255,255,255,.18);border-radius:var(--radius);
+    padding:6px 8px;
+  }
+
+  .main{min-width:0;display:flex;flex-direction:column}
+  .topbar{
+    display:flex;align-items:center;gap:14px;
+    padding:16px 36px;border-bottom:1px solid var(--line);
+    background:rgba(243,245,244,.86);backdrop-filter:blur(6px);
+    position:sticky;top:0;z-index:5;
+  }
+  .topbar .crumb{font-size:12px;color:var(--faint)}
+  .topbar .spacer{margin-left:auto}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line-strong);background:var(--surface);
+    border-radius:999px;padding:4px 10px;font-size:12px;color:var(--muted);
+    white-space:nowrap;
+  }
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  .who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .who .avatar{
+    width:26px;height:26px;border-radius:50%;background:var(--brand-soft);
+    color:var(--brand-dark);display:grid;place-items:center;font-size:11px;font-weight:600;
+  }
+
+  .content{padding:30px 36px 56px;max-width:1220px;width:100%}
+  .view[hidden]{display:none}
+
+  .page-head{margin-bottom:22px}
+  .page-head h1{
+    font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;
+    margin:0 0 6px;letter-spacing:-.01em;
+  }
+  .page-head p{margin:0;color:var(--muted);font-size:13px;max-width:72ch}
+
+  /* ---------- surfaces ---------- */
+  .sheet{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+  .sheet + .sheet{margin-top:18px}
+  .sheet-head{
+    display:flex;align-items:baseline;gap:10px;
+    padding:14px 18px;border-bottom:1px solid var(--line);
+  }
+  .sheet-head h2{font-size:14px;font-weight:600;margin:0}
+  .sheet-head .hint{font-size:12px;color:var(--faint)}
+  .sheet-body{padding:16px 18px}
+  .sheet-body.tight{padding:0}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px 13px}
+  .kpi .label{font-size:11.5px;color:var(--faint);margin-bottom:2px}
+  .kpi .value{font-family:var(--serif);font-size:33px;line-height:1.05;letter-spacing:-.01em}
+  .kpi .value small{font-family:var(--sans);font-size:13px;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .kpi .foot{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .kpi .foot .up{color:var(--pos)}
+  .kpi .foot .down{color:var(--neg)}
+
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{
+    font-size:11.5px;font-weight:600;color:var(--muted);
+    border-bottom:1px solid var(--line-strong);white-space:nowrap;
+  }
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#FAFCFB}
+  .tfoot td{background:#FAFBFA;color:var(--muted);font-size:12px}
+  .muted{color:var(--muted)}
+  .faint{color:var(--faint)}
+
+  .swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:1px}
+
+  /* ---------- segment cards ---------- */
+  .segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .seg{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--surface)}
+  .seg .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .seg .name{font-size:15px;font-weight:600}
+  .seg .count{font-family:var(--serif);font-size:22px}
+  .seg .count small{font-family:var(--sans);font-size:11.5px;color:var(--faint);margin-left:3px}
+  .seg .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+  .seg .metric{border-left:2px solid var(--line);padding-left:9px}
+  .seg .metric b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+  .seg .metric span{font-size:11px;color:var(--faint)}
+  .seg .care{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin:0}
+  .seg .share{height:4px;background:#EDF1F0;border-radius:2px;overflow:hidden;margin-top:12px}
+  .seg .share i{display:block;height:100%;border-radius:2px}
+
+  /* ---------- charts ---------- */
+  .chart-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .chart-note{font-size:11.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+  .donut-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .donut{
+    width:148px;height:148px;border-radius:50%;position:relative;flex:0 0 auto;
+    background:conic-gradient(var(--s1) 0deg,var(--s1) var(--a1),var(--s2) var(--a1),var(--s2) var(--a2),var(--s3) var(--a2),var(--s3) var(--a3),var(--s4) var(--a3),var(--s4) 360deg);
+  }
+  .donut::after{
+    content:"";position:absolute;inset:26px;border-radius:50%;background:var(--surface);
+  }
+  .donut .core{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}
+  .donut .core b{font-family:var(--serif);font-size:24px;display:block;line-height:1}
+  .donut .core span{font-size:10.5px;color:var(--faint)}
+  .legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:12.5px;flex:1 1 168px;min-width:0}
+  .legend li{display:flex;align-items:flex-start;gap:8px;line-height:1.35}
+  .legend li .swatch{margin-top:5px;flex:0 0 auto}
+  .legend .label{flex:1 1 auto;min-width:0}
+  .legend .bar{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto}
+  .legend .bar .faint{font-size:11px}
+
+  .bars{display:flex;flex-direction:column;gap:12px}
+  .bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;align-items:center;gap:12px;font-size:12.5px}
+  .bar-row .track{height:16px;background:#EDF1F0;border-radius:2px;overflow:hidden}
+  .bar-row .fill{height:100%;border-radius:2px}
+  .bar-row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+  /* ---------- toolbar / controls ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .search{
+    display:flex;align-items:center;gap:7px;background:var(--surface);
+    border:1px solid var(--line-strong);border-radius:var(--radius);padding:6px 9px;min-width:250px;
+  }
+  .search input{border:0;outline:0;font:inherit;font-size:13px;width:100%;background:transparent;color:var(--ink)}
+  .search svg{flex:0 0 auto;color:var(--faint)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .fchip{
+    appearance:none;border:1px solid var(--line-strong);background:var(--surface);
+    font:inherit;font-size:12px;color:var(--muted);padding:5px 10px;border-radius:999px;cursor:pointer;
+  }
+  .fchip:hover{border-color:var(--brand);color:var(--brand)}
+  .fchip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn{
+    appearance:none;border:1px solid var(--brand);background:var(--brand);color:#fff;
+    font:inherit;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:var(--radius);cursor:pointer;
+  }
+  .btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+  .btn.ghost{background:transparent;color:var(--brand);border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--brand);background:var(--brand-soft)}
+  .toolbar .spacer{margin-left:auto}
+  .count{font-size:12px;color:var(--faint)}
+
+  /* ---------- matrix ---------- */
+  .matrix{width:auto;border-collapse:separate;border-spacing:2px;font-size:13px}
+  .matrix th{background:transparent;border:0;font-size:11.5px;color:var(--muted);padding:6px 8px;text-align:center}
+  .matrix th.rowhead{text-align:right;white-space:nowrap;padding-right:10px}
+  .matrix td{
+    border:0;text-align:center;padding:11px 14px;border-radius:2px;
+    font-variant-numeric:tabular-nums;color:var(--ink);min-width:86px;
+  }
+  .matrix td.diag{outline:1.5px solid rgba(20,84,78,.35);outline-offset:-3px;font-weight:600}
+
+  /* ---------- misc ---------- */
+  .two-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+  .notice{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--brand-soft);border:1px solid #CFDED9;border-radius:6px;
+    padding:11px 14px;font-size:12.5px;color:#24443F;margin-bottom:18px;
+  }
+  .notice strong{font-weight:600}
+  .notice .tag{
+    flex:0 0 auto;font-size:10.5px;letter-spacing:.03em;background:#124B45;color:#fff;
+    padding:2px 6px;border-radius:3px;margin-top:1px;
+  }
+  .feedback label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  textarea{
+    width:100%;min-height:96px;resize:vertical;font:inherit;font-size:13px;color:var(--ink);
+    border:1px solid var(--line-strong);border-radius:var(--radius);padding:10px 11px;background:#FCFDFC;
+  }
+  .feedback .actions{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);
+    background:var(--brand-dark);color:#fff;font-size:12.5px;
+    padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .18s ease,transform .18s ease;z-index:50;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .kbd{font-size:11px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:3px;padding:0 4px;color:var(--muted)}
+
+  @media (max-width:1040px){
+    .app{grid-template-columns:1fr}
+    .rail{position:static;height:auto;flex-direction:row;align-items:center;gap:8px;padding:12px 14px;overflow-x:auto}
+    .wordmark{padding:0 10px 0 2px}
+    .rail nav{flex-direction:row;margin:0}
+    .rail .period,.rail .stamp{display:none}
+    .content{padding:22px 18px 48px}
+    .topbar{padding:12px 18px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .segments,.chart-grid,.two-col{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media print{
+    .rail,.topbar{display:none}
+    .app{display:block}
+    body{background:#fff}
+    .view[hidden]{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="wordmark"><b>U&amp;I</b><span>Customer RFM</span></div>
+    <nav aria-label="Các màn hình">
+      <button type="button" data-view="overview" aria-current="true">Tổng quan kỳ</button>
+      <button type="button" data-view="segments">Phân nhóm khách hàng</button>
+      <button type="button" data-view="customers">Danh sách khách hàng</button>
+      <button type="button" data-view="kselect">Chọn số cụm K</button>
+      <button type="button" data-view="compare">So sánh giữa các kỳ</button>
+    </nav>
+    <div class="period">
+      <strong>Q3/2026</strong>
+      01/09 – 30/11/2026<br>
+      Ngày phân tích 01/12/2026
+    </div>
+    <div class="stamp">Bản mẫu · dữ liệu minh họa</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="crumb">Phòng Kinh doanh · Phân khúc khách hàng</span>
+      <span class="spacer"></span>
+      <span class="chip"><span class="dot"></span> Kỳ đã lưu</span>
+      <span class="who"><span class="avatar">TH</span> Nguyễn Thu Hà</span>
+    </div>
+
+    <div class="content">
+      <div class="notice">
+        <span class="tag">DEMO</span>
+        <div><strong>Đây là bản mẫu giao diện.</strong> Số liệu lấy theo bản mô tả của nhóm; các thao tác tải tệp, xuất Excel và lưu phản hồi chưa nối máy chủ.</div>
+      </div>
+
+      <!-- ============ 1. TỔNG QUAN ============ -->
+      <section class="view" id="view-overview" aria-labelledby="h-overview">
+        <div class="page-head">
+          <h1 id="h-overview">Tổng quan kỳ Q3/2026</h1>
+          <p>Kết quả sau khi làm sạch dữ liệu giao dịch và phân nhóm bằng RFM kết hợp K-Means (K = 4).</p>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">Khách hàng hợp lệ</div>
+            <div class="value num">100 <small>khách</small></div>
+            <div class="foot">Từ 108 khách ban đầu</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Lô hàng hoàn thành</div>
+            <div class="value num">420 <small>lô</small></div>
+            <div class="foot">Loại 21 / 441 dòng</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Doanh thu thuần</div>
+            <div class="value num">31,94 <small>tỷ đồng</small></div>
+            <div class="foot">Chưa VAT</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Nhóm khách hàng</div>
+            <div class="value num">4 <small>nhóm</small></div>
+            <div class="foot">Silhouette 0,49 tại K = 4</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="sheet">
+            <div class="sheet-head"><h2>Kết quả làm sạch dữ liệu</h2><span class="hint">tệp tải lên: giao_dich_Q3_2026.xlsx</span></div>
+            <div class="sheet-body tight">
+              <table>
+                <thead>
+                  <tr><th>Bước</th><th class="num">Dòng</th><th class="num">Khách</th><th>Ghi chú</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Dữ liệu thô</td><td class="num">441</td><td class="num">108</td><td class="faint">Mỗi dòng là một lô hàng</td></tr>
+                  <tr><td>Loại: hủy hoặc đang xử lý</td><td class="num">−9</td><td class="num">—</td><td class="faint">Trạng thái không hoàn thành</td></tr>
+                  <tr><td>Loại: trùng mã vận đơn</td><td class="num">−4</td><td class="num">—</td><td class="faint">Giữ dòng xuất hiện đầu tiên</td></tr>
+                  <tr><td>Loại: thiếu ngày hoặc doanh thu không hợp lệ</td><td class="num">−3</td><td class="num">—</td><td class="faint">Doanh thu trống, âm hoặc không đọc được</td></tr>
+                  <tr><td>Loại: mã nội bộ hoặc thử nghiệm</td><td class="num">−5</td><td class="num">−3</td><td class="faint">3 mã khách nội bộ</td></tr>
+                  <tr><td>Loại: khách không còn lô hợp lệ</td><td class="num">—</td><td class="num">−5</td><td class="faint">Không phát sinh giao dịch trong kỳ</td></tr>
+                </tbody>
+                <tfoot class="tfoot">
+                  <tr><td><strong>Dữ liệu dùng để phân tích</strong></td><td class="num"><strong>420</strong></td><td class="num"><strong>100</strong></td><td>31,94 tỷ đồng</td></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="sheet">
+            <div class="sheet-head"><h2>Cơ cấu theo nhóm</h2></div>
+            <div class="sheet-body">
+              <div class="donut-wrap">
+                <div class="donut" id="donut" role="img" aria-label="Tỷ lệ khách hàng theo nhóm: chiến lược 13%, trung thành tiềm năng 26%, nguy cơ rời bỏ 27%, ít hoạt động 34%">
+                  <div class="core"><b class="num">100</b><span>khách hàng</span></div>
+                </div>
+                <ul class="legend" id="donut-legend"></ul>
+              </div>
+              <div class="chart-note">13% khách hàng tạo ra 48,8% doanh thu — mức tập trung cần theo dõi mỗi quý.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head"><h2>Ba chỉ số RFM bình quân</h2><span class="hint">toàn bộ 100 khách hàng</span></div>
+          <div class="sheet-body">
+            <div class="bars" id="rfm-bars"></div>
+            <div class="chart-note">R = số ngày kể từ lô hoàn thành gần nhất (càng nhỏ càng tốt). F = số lô trong kỳ. M = tổng doanh thu thuần trong kỳ.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. PHÂN NHÓM ============ -->
+      <section class="view" id="view-segments" aria-labelledby="h-segments" hidden>
+        <div class="page-head">
+          <h1 id="h-segments">Phân nhóm khách hàng</h1>
+          <p>K-Means chỉ trả về số cụm, không trả về tên. Tên nhóm được gán cố định theo thứ tự M trung bình từ cao xuống thấp.</p>
+        </div>
+
+        <div class="segments" id="seg-cards"></div>
+
+        <div class="sheet">
+          <div class="sheet-head"><h2>Đặc điểm từng nhóm</h2><span class="hint">K = 4 · ngày phân tích 01/12/2026</span></div>
+          <div class="sheet-body tight">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nhóm</th><th class="num">Số KH</th><th class="num">R TB (ngày)</th>
+                  <th class="num">F TB (lô)</th><th class="num">M TB (tỷ đồng)</th><th class="num">Tỷ trọng doanh thu</th>
+                </tr>
+              </thead>
+              <tbody id="seg-table"></tbody>
+              <tfoot class="tfoot">
+                <tr><td><strong>Tổng</strong></td><td class="num"><strong>100</strong></td><td class="num">45</td><td class="num">4,2</td><td class="num">31,94</td><td class="num">100%</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head"><h2>Gợi ý chăm sóc</h2><span class="hint">nội dung do nhóm báo cáo biên soạn, không do hệ thống sinh</span></div>
+          <div class="sheet-body" id="care-list"></div>
+        </div>
+      </section>
+
+      <!-- ============ 3. DANH SÁCH ============ -->
+      <section class="view" id="view-customers" aria-labelledby="h-customers" hidden>
+        <div class="page-head">
+          <h1 id="h-customers">Danh sách khách hàng</h1>
+          <p>Chỉ số R, F, M của từng khách trong kỳ và nhãn nhóm tương ứng. Lọc theo nhóm trước khi xuất tệp.</p>
+        </div>
+
+        <div class="sheet">
+          <div class="toolbar">
+            <label class="search">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <input id="q" type="search" placeholder="Tìm theo mã hoặc tên doanh nghiệp" aria-label="Tìm khách hàng">
+            </label>
+            <div class="chips" id="seg-filter" role="group" aria-label="Lọc theo nhóm"></div>
+            <span class="spacer"></span>
+            <span class="count" id="row-count">100 khách</span>
+            <button class="btn" type="button" data-toast="Bản mẫu: chưa nối chức năng xuất Excel.">Xuất Excel</button>
+          </div>
+          <div class="sheet-body tight" style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã KH</th><th>Doanh nghiệp</th><th>Phụ trách</th>
+                  <th class="num">R (ngày)</th><th class="num">F (lô)</th><th class="num">M (triệu đồng)</th><th>Nhóm</th>
+                </tr>
+              </thead>
+              <tbody id="cust-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. CHỌN K ============ -->
+      <section class="view" id="view-kselect" aria-labelledby="h-kselect" hidden>
+        <div class="page-head">
+          <h1 id="h-kselect">Chọn số cụm K</h1>
+          <p>Hệ thống chạy thử K từ 2 đến 6 và đánh giá bằng WCSS (Elbow) và hệ số Silhouette. Mặc định chọn K = 4, người dùng có thể đổi.</p>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head"><h2>Kết quả đánh giá các giá trị K</h2><span class="hint">WCSS càng thấp càng gọn; Silhouette càng cao càng tách biệt</span></div>
+          <div class="sheet-body tight">
+            <table>
+              <thead><tr><th class="num">K</th><th class="num">WCSS</th><th class="num">Giảm so với K trước</th><th class="num">Silhouette</th><th>Ghi chú</th></tr></thead>
+              <tbody id="k-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="chart-grid" style="margin-top:18px">
+          <div class="sheet">
+            <div class="sheet-head"><h2>Biểu đồ Elbow</h2></div>
+            <div class="sheet-body"><svg id="elbow" viewBox="0 0 460 220" width="100%" height="220" role="img" aria-label="WCSS giảm mạnh đến K=4 rồi chậm lại"></svg></div>
+          </div>
+          <div class="sheet">
+            <div class="sheet-head"><h2>Hệ số Silhouette</h2></div>
+            <div class="sheet-body"><svg id="sil" viewBox="0 0 460 220" width="100%" height="220" role="img" aria-label="Silhouette theo K, cao nhất tại K=2 và K=4"></svg></div>
+          </div>
+        </div>
+
+        <div class="sheet" style="margin-top:18px">
+          <div class="sheet-head"><h2>Vì sao chọn K = 4</h2></div>
+          <div class="sheet-body">
+            <p style="margin:0 0 8px">WCSS giảm mạnh đến K = 4 rồi chậm hẳn lại, nên điểm khuỷu nằm tại K = 4. Silhouette tại K = 4 đạt 0,49, cao hơn K = 3 và ở mức chấp nhận được.</p>
+            <p style="margin:0;color:var(--muted)">K = 2 có Silhouette cao hơn nhưng chỉ tách được "khách tốt" và phần còn lại — quá thô để xây dựng chính sách chăm sóc. Bốn nhóm cũng phù hợp với năng lực của Phòng Kinh doanh.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5. SO SÁNH ============ -->
+      <section class="view" id="view-compare" aria-labelledby="h-compare" hidden>
+        <div class="page-head">
+          <h1 id="h-compare">So sánh giữa các kỳ</h1>
+          <p>Mỗi quý lưu thành một kỳ riêng, không ghi đè kỳ cũ. Trang này so sánh Q3/2026 với Q2/2026.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="sheet">
+            <div class="sheet-head"><h2>RFM bình quân</h2><span class="hint">Q2/2026 → Q3/2026</span></div>
+            <div class="sheet-body tight">
+              <table>
+                <thead><tr><th>Chỉ số</th><th class="num">Q2/2026</th><th class="num">Q3/2026</th><th class="num">Chênh lệch</th><th>Đọc</th></tr></thead>
+                <tbody id="cmp-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="sheet">
+            <div class="sheet-head"><h2>Tổng quan dịch chuyển</h2></div>
+            <div class="sheet-body">
+              <div class="bars">
+                <div class="bar-row"><span>Giữ nguyên nhóm</span><span class="track"><i class="fill" style="width:82%;background:var(--s1)"></i></span><span class="val">82</span></div>
+                <div class="bar-row"><span>Lên nhóm tốt hơn</span><span class="track"><i class="fill" style="width:9%;background:var(--s2)"></i></span><span class="val">9</span></div>
+                <div class="bar-row"><span>Xuống nhóm thấp hơn</span><span class="track"><i class="fill" style="width:9%;background:var(--s3)"></i></span><span class="val">9</span></div>
+              </div>
+              <div class="chart-note">9 khách tụt nhóm trong quý này — ưu tiên kiểm tra lịch sử giao dịch và liên hệ.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head"><h2>Ma trận dịch chuyển nhóm</h2><span class="hint">hàng: nhóm kỳ trước · cột: nhóm kỳ này</span></div>
+          <div class="sheet-body" style="overflow-x:auto">
+            <table class="matrix" id="matrix"></table>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head"><h2>Khách hàng đổi nhóm</h2><span class="hint">18 khách · hiển thị 5</span></div>
+          <div class="sheet-body tight" style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Mã KH</th><th>Doanh nghiệp</th><th>Q2/2026</th><th>Q3/2026</th><th>Biến động</th><th>Phụ trách</th></tr></thead>
+              <tbody id="changed-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head"><h2>Phản hồi sau khi liên hệ</h2><span class="hint">lưu vào hồ sơ khách hàng</span></div>
+          <div class="sheet-body feedback">
+            <label for="fb">Ghi nhận của nhân viên phụ trách</label>
+            <textarea id="fb" placeholder="Ví dụ: đã gọi 05/12, khách báo đang tạm dừng nhập do kiểm kê kho, hẹn liên hệ lại tháng 1."></textarea>
+            <div class="actions">
+              <button class="btn" type="button" data-toast="Bản mẫu: phản hồi chưa được lưu.">Lưu phản hồi</button>
+              <span class="count">Chỉ lưu khi bấm nút</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------------- dữ liệu minh họa (theo bản mô tả) ---------------- */
+const SEGMENTS = [
+  { name:"Khách hàng chiến lược",      count:13, share:13, r:6,  f:13.0, m:1.20, rev:48.8, color:"var(--s1)",
+    care:"Cán bộ phụ trách riêng, họp đánh giá định kỳ và ưu tiên chào bán thêm dịch vụ." },
+  { name:"Trung thành tiềm năng",      count:26, share:26, r:18, f:5.0,  m:0.41, rev:33.4, color:"var(--s2)",
+    care:"Dư địa tăng trưởng lớn nhất: chào bán chéo, ưu đãi theo sản lượng." },
+  { name:"Có nguy cơ rời bỏ",          count:27, share:27, r:49, f:2.6,  m:0.16, rev:13.5, color:"var(--s3)",
+    care:"Liên hệ tìm nguyên nhân giảm giao dịch, triển khai chương trình tái kích hoạt." },
+  { name:"Ít hoạt động",               count:34, share:34, r:76, f:1.5,  m:0.04, rev:4.3,  color:"var(--s4)",
+    care:"Liên hệ chi phí thấp qua email, bản tin dịch vụ; chỉ chăm sóc sâu khi có tín hiệu quay lại." }
+];
+
+const K_STATS = [
+  { k:2, w:172.8, s:0.52, drop:42.4, note:"Silhouette cao nhất nhưng chỉ tách 2 nhóm" },
+  { k:3, w:115.4, s:0.47, drop:33.2, note:"" },
+  { k:4, w:80.1,  s:0.49, drop:30.6, note:"Điểm khuỷu — nhóm được chọn" },
+  { k:5, w:70.6,  s:0.41, drop:11.9, note:"" },
+  { k:6, w:63.8,  s:0.38, drop:9.6,  note:"" }
+];
+
+const CUSTOMERS = [
+  { id:"KH012", org:"Công ty TNHH Vận tải Minh Phát",   owner:"Nguyễn Thu Hà",  r:4,  f:17, m:1460, seg:0 },
+  { id:"KH003", org:"CTCP Thép Đông Á",                 owner:"Trần Văn Long",  r:6,  f:14, m:1180, seg:0 },
+  { id:"KH027", org:"Công ty TNHH Nông sản An Bình",     owner:"Nguyễn Thu Hà",  r:2,  f:12, m:980,  seg:0 },
+  { id:"KH001", org:"Công ty CP Bao bì Tân Hưng",        owner:"Lê Minh Châu",   r:5,  f:11, m:870,  seg:0 },
+  { id:"KH015", org:"Công ty TNHH Điện tử Sao Mai",      owner:"Trần Văn Long",  r:18, f:6,  m:520,  seg:1 },
+  { id:"KH044", org:"CTCP Dược phẩm Hà Nội",             owner:"Phạm Quốc Bảo",  r:22, f:5,  m:410,  seg:1 },
+  { id:"KH058", org:"Công ty TNHH May Xuất khẩu Việt",   owner:"Lê Minh Châu",   r:16, f:4,  m:360,  seg:1 },
+  { id:"KH071", org:"Công ty TNHH Thực phẩm Bình Minh",  owner:"Phạm Quốc Bảo",  r:49, f:3,  m:190,  seg:2 },
+  { id:"KH082", org:"Công ty CP Cơ khí Trường Sơn",      owner:"Nguyễn Thu Hà",  r:61, f:2,  m:120,  seg:2 },
+  { id:"KH096", org:"Công ty TNHH Nội thất Hòa Phát",    owner:"Trần Văn Long",  r:78, f:1,  m:45,   seg:3 }
+];
+
+const MIGRATION = [
+  [10, 2, 1, 0],
+  [2, 20, 3, 1],
+  [1, 3, 21, 2],
+  [0, 1, 2, 31]
+];
+
+const CHANGED = [
+  { id:"KH044", org:"CTCP Dược phẩm Hà Nội",            from:1, to:0, note:"M 410 → 720 triệu" },
+  { id:"KH027", org:"Công ty TNHH Nông sản An Bình",     from:1, to:0, note:"F 4 → 12 lô" },
+  { id:"KH071", org:"Công ty TNHH Thực phẩm Bình Minh",  from:0, to:2, note:"R 6 → 49 ngày" },
+  { id:"KH082", org:"Công ty CP Cơ khí Trường Sơn",      from:2, to:3, note:"F 3 → 2 lô" },
+  { id:"KH096", org:"Công ty TNHH Nội thất Hòa Phát",    from:3, to:2, note:"F 1 → 3 lô" }
+];
+
+/* ---------------- tiện ích ---------------- */
+const $ = (s, el=document) => el.querySelector(s);
+const nf = new Intl.NumberFormat("vi-VN");
+const vnd = (v) => v.toLocaleString("vi-VN", { maximumFractionDigits: 0 });
+const pct = (v) => v.toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + "%";
+
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("on"), 2600);
+}
+
+/* ---------------- điều hướng ---------------- */
+document.querySelectorAll(".rail nav button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".rail nav button").forEach(b => b.setAttribute("aria-current", "false"));
+    btn.setAttribute("aria-current", "true");
+    document.querySelectorAll(".view").forEach(v => { v.hidden = true; });
+    const view = $("#view-" + btn.dataset.view);
+    if (view) view.hidden = false;
+    window.scrollTo({ top:0, behavior:"auto" });
+  });
+});
+
+/* ---------------- 1. tổng quan ---------------- */
+(function renderDonut(){
+  let acc = 0;
+  const stops = SEGMENTS.map(s => {
+    const start = acc;
+    acc += s.share / 100 * 360;
+    return `${s.color} ${start}deg ${acc}deg`;
+  });
+  const donut = $("#donut");
+  donut.style.background = `conic-gradient(${stops.join(",")})`;
+  const legend = $("#donut-legend");
+  legend.innerHTML = SEGMENTS.map(s => `
+    <li><span class="swatch" style="background:${s.color}"></span>
+      <span class="label">${s.name}</span>
+      <span class="bar">${pct(s.rev)}<span class="faint"> DT</span></span>
+    </li>`).join("");
+})();
+
+(function renderRfmBars(){
+  const data = [
+    { label:"R · ngày kể từ lô gần nhất", v:45, max:90, color:"var(--s2)", text:"45 ngày" },
+    { label:"F · số lô mỗi khách",        v:4.2, max:14, color:"var(--s2)", text:"4,2 lô" },
+    { label:"M · doanh thu mỗi khách",    v:319, max:1460, color:"var(--s2)", text:"319 triệu đ" }
+  ];
+  $("#rfm-bars").innerHTML = data.map(d => `
+    <div class="bar-row">
+      <span class="muted">${d.label}</span>
+      <span class="track"><i class="fill" style="width:${(d.v / d.max * 100).toFixed(1)}%;background:${d.color}"></i></span>
+      <span class="val">${d.text}</span>
+    </div>`).join("");
+})();
+
+/* ---------------- 2. phân nhóm ---------------- */
+(function renderSegments(){
+  $("#seg-cards").innerHTML = SEGMENTS.map(s => `
+    <article class="seg">
+      <div class="top">
+        <span class="name"><span class="swatch" style="background:${s.color}"></span>${s.name}</span>
+        <span class="count num">${s.count}<small>khách</small></span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b class="num">${s.r}</b><span>R · ngày</span></div>
+        <div class="metric"><b class="num">${s.f.toLocaleString("vi-VN")}</b><span>F · lô</span></div>
+        <div class="metric"><b class="num">${s.m.toLocaleString("vi-VN")}</b><span>M · tỷ đồng</span></div>
+      </div>
+      <div class="share"><i style="width:${s.rev}%;background:${s.color}"></i></div>
+      <div class="chart-note">${pct(s.share)} khách · ${pct(s.rev)} doanh thu</div>
+      <p class="care">${s.care}</p>
+    </article>`).join("");
+
+  $("#seg-table").innerHTML = SEGMENTS.map(s => `
+    <tr>
+      <td><span class="swatch" style="background:${s.color}"></span>${s.name}</td>
+      <td class="num">${s.count}</td>
+      <td class="num">${s.r}</td>
+      <td class="num">${s.f.toLocaleString("vi-VN")}</td>
+      <td class="num">${s.m.toLocaleString("vi-VN")}</td>
+      <td class="num">${pct(s.rev)}</td>
+    </tr>`).join("");
+
+  $("#care-list").innerHTML = SEGMENTS.map(s => `
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)">
+      <div><span class="swatch" style="background:${s.color}"></span><strong>${s.name}</strong>
+        <div class="chart-note">${s.count} khách · ${pct(s.rev)} doanh thu</div></div>
+      <div class="muted">${s.care}</div>
+    </div>`).join("").replace(/border-bottom:1px solid var\(--line\)/g, (m, i) => m);
+})();
+
+/* ---------------- 3. danh sách ---------------- */
+let activeSeg = -1;
+let query = "";
+
+function renderCustomers(){
+  const rows = CUSTOMERS.filter(c =>
+    (activeSeg === -1 || c.seg === activeSeg) &&
+    (query === "" || (c.id + " " + c.org).toLowerCase().includes(query))
+  );
+  $("#cust-rows").innerHTML = rows.map(c => `
+    <tr>
+      <td class="num" style="text-align:left">${c.id}</td>
+      <td>${c.org}</td>
+      <td class="muted">${c.owner}</td>
+      <td class="num">${c.r}</td>
+      <td class="num">${c.f}</td>
+      <td class="num">${vnd(c.m)}</td>
+      <td><span class="swatch" style="background:${SEGMENTS[c.seg].color}"></span>${SEGMENTS[c.seg].name}</td>
+    </tr>`).join("") || `<tr><td colspan="7" class="faint" style="padding:26px 12px">Không có khách hàng khớp bộ lọc. Xóa từ khóa hoặc chọn "Tất cả".</td></tr>`;
+  $("#row-count").textContent = rows.length + " / 100 khách";
+}
+
+(function initFilters(){
+  const wrap = $("#seg-filter");
+  const chips = [{ i:-1, label:"Tất cả" }, ...SEGMENTS.map((s, i) => ({ i, label:s.name }))];
+  wrap.innerHTML = chips.map(c => `<button class="fchip" type="button" data-seg="${c.i}" aria-pressed="${c.i === -1}">${c.label}</button>`).join("");
+  wrap.addEventListener("click", e => {
+    const b = e.target.closest(".fchip");
+    if (!b) return;
+    activeSeg = Number(b.dataset.seg);
+    wrap.querySelectorAll(".fchip").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderCustomers();
+  });
+  $("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderCustomers(); });
+  renderCustomers();
+})();
+
+/* ---------------- 4. chọn K ---------------- */
+(function renderK(){
+  $("#k-rows").innerHTML = K_STATS.map(d => `
+    <tr${d.k === 4 ? ' style="background:var(--brand-soft)"' : ""}>
+      <td class="num"><strong>${d.k}</strong></td>
+      <td class="num">${d.w.toLocaleString("vi-VN", { minimumFractionDigits:1 })}</td>
+      <td class="num">${d.drop.toLocaleString("vi-VN", { minimumFractionDigits:1 })}%</td>
+      <td class="num">${d.s.toLocaleString("vi-VN", { minimumFractionDigits:2 })}</td>
+      <td class="muted">${d.note}</td>
+    </tr>`).join("");
+})();
+
+function drawLine(){
+  const svg = $("#elbow");
+  const W = 460, H = 220, L = 44, R = 14, T = 16, B = 34;
+  const data = [{ k:1, w:300 }, ...K_STATS.map(d => ({ k:d.k, w:d.w }))];
+  const maxW = 310;
+  const x = k => L + (k - 1) / 5 * (W - L - R);
+  const y = w => T + (1 - w / maxW) * (H - T - B);
+  const pts = data.map(d => `${x(d.k)},${y(d.w)}`).join(" ");
+  let grid = "";
+  for (let g = 0; g <= 300; g += 100){
+    grid += `<line x1="${L}" y1="${y(g)}" x2="${W - R}" y2="${y(g)}" stroke="#E7ECEA" stroke-width="1"/>
+             <text x="${L - 8}" y="${y(g) + 4}" text-anchor="end" font-size="10" fill="#8A9895">${g}</text>`;
+  }
+  const dots = data.map(d => `<circle cx="${x(d.k)}" cy="${y(d.w)}" r="${d.k === 4 ? 4.5 : 3}" fill="${d.k === 4 ? "#14544E" : "#4F7D6E"}"/>`).join("");
+  const labels = data.map(d => `<text x="${x(d.k)}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#5D6F6C">${d.k}</text>`).join("");
+  svg.innerHTML = `${grid}<polyline points="${pts}" fill="none" stroke="#14544E" stroke-width="2" stroke-linejoin="round"/>
+    ${dots}${labels}
+    <text x="${x(4)}" y="${y(80.1) - 12}" text-anchor="middle" font-size="10.5" fill="#14544E" font-weight="600">K = 4</text>
+    <text x="${W/2}" y="${H - 1}" text-anchor="middle" font-size="10" fill="#8A9895">Số cụm K</text>`;
+}
+
+function drawSil(){
+  const svg = $("#sil");
+  const W = 460, H = 220, L = 40, R = 12, T = 16, B = 32;
+  const max = 0.6;
+  const bw = (W - L - R) / K_STATS.length;
+  const y = v => T + (1 - v / max) * (H - T - B);
+  let grid = "";
+  for (let g = 0; g <= 0.6; g += 0.2){
+    grid += `<line x1="${L}" y1="${y(g)}" x2="${W - R}" y2="${y(g)}" stroke="#E7ECEA"/>
+             <text x="${L - 8}" y="${y(g) + 4}" text-anchor="end" font-size="10" fill="#8A9895">${g.toFixed(1)}</text>`;
+  }
+  const bars = K_STATS.map((d, i) => {
+    const cx = L + i * bw + bw / 2;
+    const top = y(d.s);
+    const w = Math.min(46, bw * 0.52);
+    const fill = d.k === 4 ? "#14544E" : "#8FB3A9";
+    return `<rect x="${cx - w/2}" y="${top}" width="${w}" height="${y(0) - top}" fill="${fill}" rx="2"/>
+      <text x="${cx}" y="${top - 6}" text-anchor="middle" font-size="10.5" fill="#0F1D1C">${d.s.toFixed(2).replace(".", ",")}</text>
+      <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#5D6F6C">${d.k}</text>`;
+  }).join("");
+  svg.innerHTML = `${grid}${bars}
+    <text x="${W/2}" y="${H - 1}" text-anchor="middle" font-size="10" fill="#8A9895">Số cụm K</text>`;
+}
+drawLine(); drawSil();
+
+/* ---------------- 5. so sánh ---------------- */
+(function renderCompare(){
+  const rows = [
+    { label:"R (ngày)", prev:47, cur:45, better:"down", read:"Khách quay lại sớm hơn 2 ngày" },
+    { label:"F (lô)",   prev:4.0, cur:4.2, better:"up", read:"Tần suất giao dịch tăng nhẹ" },
+    { label:"M (triệu đồng)", prev:305, cur:319, better:"up", read:"Giá trị bình quân tăng 14 triệu" }
+  ];
+  $("#cmp-rows").innerHTML = rows.map(r => {
+    const d = r.cur - r.prev;
+    const sign = d > 0 ? "+" : (d < 0 ? "−" : "");
+    const good = r.better === "up" ? d > 0 : d < 0;
+    return `<tr>
+      <td>${r.label}</td>
+      <td class="num">${r.prev.toLocaleString("vi-VN")}</td>
+      <td class="num">${r.cur.toLocaleString("vi-VN")}</td>
+      <td class="num" style="color:${good ? "var(--pos)" : "var(--neg)"}">${sign}${Math.abs(d).toLocaleString("vi-VN")}</td>
+      <td class="muted">${r.read}</td>
+    </tr>`;
+  }).join("");
+
+  const head = SEGMENTS.map(s => `<th>${s.name.replace("Khách hàng ", "").replace("Có ", "")}</th>`).join("");
+  const body = MIGRATION.map((row, i) => {
+    const cells = row.map((v, j) => {
+      const alpha = v === 0 ? 0 : Math.min(0.55, 0.10 + v / 34);
+      const bg = `rgba(20,84,78,${alpha.toFixed(2)})`;
+      const color = alpha > 0.34 ? "#fff" : "var(--ink)";
+      return `<td class="${i === j ? "diag" : ""}" style="background:${bg};color:${color}">${v}</td>`;
+    }).join("");
+    return `<tr><th class="rowhead">${SEGMENTS[i].name}</th>${cells}<td class="muted" style="background:transparent">${row.reduce((a,b)=>a+b,0)}</td></tr>`;
+  }).join("");
+  const totals = MIGRATION[0].map((_, j) => MIGRATION.reduce((a, r) => a + r[j], 0));
+  $("#matrix").innerHTML = `<thead><tr><th></th>${head}<th class="muted">Tổng kỳ trước</th></tr></thead>
+    <tbody>${body}</tbody>
+    <tfoot><tr><th class="rowhead muted">Tổng kỳ này</th>${totals.map(t => `<td class="muted">${t}</td>`).join("")}<td class="muted">100</td></tr></tfoot>`;
+
+  $("#changed-rows").innerHTML = CHANGED.map(c => {
+    const up = c.to < c.from;
+    const tag = up ? `<span style="color:var(--pos)">▲ ${SEGMENTS[c.to].name}</span>` : `<span style="color:var(--neg)">▼ ${SEGMENTS[c.to].name}</span>`;
+    return `<tr>
+      <td class="num" style="text-align:left">${c.id}</td>
+      <td>${c.org}</td>
+      <td class="muted">${SEGMENTS[c.from].name}</td>
+      <td>${tag}</td>
+      <td class="muted num">${c.note}</td>
+      <td class="muted">${(CUSTOMERS.find(x => x.id === c.id) || {}).owner || "—"}</td>
+    </tr>`;
+  }).join("");
+})();
+
+/* ---------------- toast ---------------- */
+document.querySelectorAll("[data-toast]").forEach(b => {
+  b.addEventListener("click", () => toast(b.dataset.toast));
+});
+</script>
+</body>
+</html>

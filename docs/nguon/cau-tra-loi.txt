@@ -1,0 +1,16 @@
+DỮ LIỆU
+1. Có file Excel dữ liệu mẫu chưa? Hay dữ liệu sinh tự động?
+NGHIỆP VỤ
+1. K cố định 4 hay cho người dùng đổi? Nếu đổi sang K=3 hoặc 5 thì tên 4 nhóm xử lý thế nào?
+ nếu đổi sang K=3 hoặc K=5: Không áp cứng 4 tên cũ máy móc, mà đặt lại theo đặc trưng tâm cụm (R, F, M trung bình) của số cụm mới (ví dụ K=3 có thể gộp thành nhóm giá trị/tần suất cao – nhóm trung bình/tiềm năng – nhóm ít hoạt động/nguy cơ rời bỏ; K=5 tách thêm nhóm rời bỏ/ngủ đông hoặc nhóm giao dịch dày nhưng giá trị nhỏ). Nếu muốn giữ gọn cho báo cáo/web, nên mặc định cố định K=4 theo kết quả phân tích 3.2.2 (hoặc nếu cho chỉnh K thì gắn nhãn động theo thứ hạng RFM của từng cụm sau khi chạy mô hình)
+2. Màn so sánh kỳ dùng số thô (ngày / lô / đồng) hay điểm 0–100 như bảng trong báo cáo?
+hiển thị song song hoặc tách rõ: bảng/biểu đồ tổng quan so sánh điểm chuẩn hóa (0–100) cho đồng nhất với bảng minh họa 3.2.4b, kèm số thô thực tế (ngày / lô / đồng) ở chi tiết từng khách hàng để Sales/CR dễ đọc và đối chiếu giao dịch thật.
+3. Ma trận dịch chuyển dùng 4 nhóm hay 3 nhóm (Ưu tú / Tiềm năng / Phổ thông)? Trong tài liệu đang lệch nhau.
+Đồng bộ lại ma trận dịch chuyển theo 4 nhóm của K-Means ở mục 3.2.2 (hoặc giải thích rõ nếu bảng 3.2.4c chỉ là bảng minh họa sơ bộ/khung khác), để toàn bộ Chương 3 thống nhất một h
+4. Khách không phát sinh lô nào trong kỳ: loại hẳn, hay vẫn hiện với nhãn "không phát sinh"?hệ phân nhóm duy nhất.
+Loại khỏi bước chạy K-Means của kỳ đó (vì thiếu dữ liệu giao dịch hợp lệ để tính R/F/M chuẩn xác), nhưng vẫn giữ trong danh sách theo dõi liên kỳ/cảnh báo biến động (với trạng thái/nhãn không phát sinh giao dịch trong kỳ) để nhân viên rà soát và theo dõi nguy cơ rời bỏ.
+GIAO DIỆN
+1. Có cần đăng nhập không? Một tài khoản dùng chung hay tài khoản từng nhân viên?
+triển khai thực tế nên dùng tài khoản theo từng nhân viên / vai trò (nhân viên xem/chăm sóc khách hàng phụ trách, quản lý xem tổng thể) thay vì một tài khoản dùng chung, để gắn đúng đầu mối phụ trách và bảo mật dữ liệu.
+2. Xuất Excel cần những cột nào? Có cần in PDF không?
+Ưu tiên xuất Excel đủ các cột trên trước; nút in / xuất PDF chỉ làm thêm nếu còn dư thời gian (ví dụ in báo cáo tổng hợp/bảng phân nhóm cho buổi họp rà soát).

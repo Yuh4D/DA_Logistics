@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node (nếu chọn frontend có build)
+node_modules/
+dist/
+.vite/
+
+# Môi trường và bí mật
+.env
+.env.*
+!.env.example
+*.log
+
+# Dữ liệu phát sinh khi chạy
+app.db
+*.sqlite3
+uploads/
+output/
+
+# Hệ điều hành / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Tạm
+_tmp/
+~$*
