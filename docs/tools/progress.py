@@ -30,6 +30,7 @@ GIAI_DOAN = [
     ("phase2_api.md", "GĐ 2 — API và lưu kỳ"),
     ("phase3_ui.md", "GĐ 3 — Giao diện"),
     ("phase4_auth_export.md", "GĐ 4 — Đăng nhập, xuất Excel"),
+    ("phase5_tai_du_lieu_so_sanh.md", "GĐ 5 — Tải dữ liệu, so sánh, lịch sử"),
 ]
 
 

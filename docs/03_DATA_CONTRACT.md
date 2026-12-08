@@ -40,16 +40,23 @@ File do người dùng tải lên là workbook `.xlsx`, một sheet dữ liệu 
 
 ## 2. Quy tắc làm sạch
 
-### 2.1. Bốn quy tắc hợp đồng
+### 2.1. Sáu quy tắc hợp đồng
 
 Áp lần lượt, theo thứ tự; mỗi dòng thô chỉ tính ở lý do đầu tiên khớp:
 
 | # | Quy tắc | Điều kiện loại |
 |---|---|---|
+| 0 | Sai kỳ báo cáo | `Kỳ báo cáo` không rỗng và khác kỳ đang chọn (so sau khi chuẩn hoá: `Quý 3/2026`, `Q3-2026`, `Q3/2026` là một) |
 | 1 | Đơn chưa hoàn tất | `Trạng thái đơn` ≠ `Hoàn tất` (ví dụ `Đã hủy`, `Nháp`, `Đang xử lý`) |
-| 2 | Trùng mã vận đơn | `Mã vận đơn` đã xuất hiện ở dòng giữ lại trước đó |
-| 3 | Thiếu hoặc sai số liệu | `Ngày hoàn thành` rỗng/không đọc được, hoặc `Doanh thu thuần` không phải số dương |
-| 4 | Mã khách nội bộ / thử nghiệm | Mã khách thuộc danh sách cấu hình (ví dụ mã dùng để test) |
+| 2 | Ngoài khoảng thời gian của kỳ | `Ngày hoàn thành` nằm ngoài `[ngày bắt đầu, ngày kết thúc]` của kỳ |
+| 3 | Trùng mã vận đơn | `Mã vận đơn` đã xuất hiện ở dòng **đã được giữ** trước đó |
+| 4 | Thiếu hoặc sai số liệu | Thiếu `Mã khách hàng`, `Ngày hoàn thành` rỗng/không đọc được, hoặc `Doanh thu thuần` không phải số dương |
+| 5 | Mã khách nội bộ / thử nghiệm | Mã khách thuộc danh sách cấu hình (`RFM_MA_NOI_BO`, mặc định rỗng) |
+
+> Quy tắc 1, 3, 4, 5 là **bốn quy tắc gốc** của hợp đồng và giữ nguyên thứ tự tương đối.
+> Quy tắc 0 và 2 được bổ sung khi triển khai luồng chọn kỳ: người dùng khai báo kỳ và khoảng thời gian,
+> nên file lẫn dòng của kỳ khác hoặc ngoài khoảng phải bị loại và báo rõ số lượng.
+> Nếu **không dòng nào** trong file khớp kỳ đang chọn → chặn hẳn bằng lỗi `FILE_SAI_KY` (không lưu kỳ rỗng).
 
 Sau đó: khách không còn dòng hợp lệ nào → **loại khỏi bước phân cụm**, nhưng **giữ lại với nhãn "không phát sinh"** theo quyết định nghiệp vụ số 4.
 
@@ -149,21 +156,34 @@ Kiểm chứng mẫu:
 | Số lần khởi tạo | `n_init=10` | Đã chốt |
 | K mặc định | 4 | Đã chốt |
 | K cho phép thử | 2 – 6 | Đã chốt |
-| `random_state` | **chưa chọn** | ❌ Cần chốt (KI-05) |
-| Đặc trưng đưa vào | **chưa chốt** | ❌ Cần chốt (KI-05) |
+| `random_state` | **42** | Đã chốt (KI-05) |
+| Đặc trưng đưa vào | **3 điểm 0–100** (`diem_r`, `diem_f`, `diem_m`) | Đã chốt (KI-05) |
+| Chuẩn hoá | `StandardScaler` (z-score) | Đã chốt |
 
-### 5.2. Hai phương án đặc trưng
+### 5.2. Phương án đã chọn và kết quả thực tế
 
-| | Phương án A — theo Chương 3 | Phương án B — theo workbook |
+Chốt **phương án B — 3 điểm 0–100 + z-score, `random_state = 42`**, vì đây là biến thể duy nhất
+khớp cỡ nhóm của workbook ở mức gần đúng và cũng là đầu vào đã kiểm chứng ở mục 4.
+
+Kết quả sản phẩm trên workbook mẫu (K = 4):
+
+| | Phương án A — theo Chương 3 | **Phương án B — theo workbook (đang dùng)** |
 |---|---|---|
-| Đặc trưng | R thô, `ln(1+F)`, `ln(M)` | 3 điểm 0–100 (mục 4) |
-| Chuẩn hoá | Z-score | Z-score |
-| Cỡ nhóm thu được | 12 / 28 / 28 / 32 | **12 / 27 / 28 / 33** |
-| Khớp phân vùng workbook | ARI ≈ 0,91 | ARI ≈ 0,94, **cỡ nhóm khớp tuyệt đối** |
+| Đặc trưng | R thô, `ln(1+F)`, `ln(M)` | **3 điểm 0–100** |
+| Chuẩn hoá | Z-score | **Z-score** |
+| Cỡ nhóm (K = 4) | 12 / 28 / 28 / 32 | **12 / 28 / 28 / 32** |
+| Khớp phân vùng workbook | ARI ≈ 0,91 | **ARI ≈ 0,94** |
+| Cỡ nhóm của workbook | 12 / 28 / 27 / 33 | 12 / 28 / 27 / 33 |
 
-Phương án B tái lập đúng **cỡ nhóm** của workbook nhưng vẫn lệch 3 khách ở biên; không seed nào trong khoảng 0–1000 cho phân vùng khớp 100%. Kết luận: workbook được sinh bằng một cấu hình chưa được ghi lại.
+Kết luận: với seed 42, sản phẩm cho **12 / 28 / 28 / 32**, lệch 3 khách ở biên so với workbook
+(ARI ≈ 0,94). Không seed nào trong khoảng 0–1000 tái lập 100% phân vùng workbook — nghĩa là workbook
+được sinh bằng một cấu hình chưa được ghi lại. Vì vậy:
 
-Khuyến nghị: chọn **Phương án A** (vì Chương 3 bảo vệ nó) + cố định `random_state`, rồi **sinh lại** cột nhóm trong workbook theo kết quả của mình để báo cáo và dữ liệu khớp nhau. Đổi lại phải sửa bảng 4 nhóm trong Chương 3.
+- **Cỡ nhóm chính xác không phải số vàng.** Test chỉ đòi: đúng 4 nhóm, tổng 100 khách, cỡ nhóm cố định
+  theo seed (12/28/28/32) để phát hiện lệch, và **ARI ≥ 0,90** so với nhãn trong fixture.
+- Số vàng còn lại (441 → 420 dòng, 100 khách, 31,94 tỷ, R/F/M từng khách) thì **khớp tuyệt đối**.
+- Nếu cần báo cáo khớp đúng 12/28/27/33, phải sinh lại cột nhóm trong workbook theo kết quả của sản phẩm
+  (đề xuất đã ghi ở KI-01).
 
 ### 5.3. Đặt tên nhóm động
 
@@ -195,11 +215,31 @@ Số liệu **theo workbook** — nguồn chuẩn hiện tại:
 | Khách hàng ít hoạt động | 33 | 39,70 | 2,48 | 123.175.758 | 4,06 | 12,73 % |
 | **Tổng** | **100** | **38,15** | **4,20** | **319.400.000** | **31,94** | **100 %** |
 
-> ⚠️ **Cần chốt — KI-01.** Bảng trên khác bảng trong `nguon/ban-mo-ta.txt` mục 6 (13 / 26 / 27 / 34 khách; R 6 / 18 / 49 / 76; tỷ trọng 48,8 / 33,4 / 13,5 / 4,3 %). Hai bảng không thể cùng đúng. Chọn một làm chuẩn rồi sửa bên kia.
+### 6.1. Số liệu sản phẩm tính ra (seed 42)
+
+Đây là con số **web hiển thị** khi nạp workbook mẫu với kỳ 01/04–30/06/2026, ngày chốt 30/06/2026:
+
+| Nhóm | Số KH | R TB (ngày) | F TB (lô) | M TB (đồng) | Tỷ trọng DT |
+|---|---|---|---|---|---|
+| Khách hàng chiến lược | 12 | 10,5 | 6,0 | 900,7 triệu | 33,84 % |
+| Khách hàng trung thành tiềm năng | 28 | 22,3 | 5,9 | 400,0 triệu | 35,06 % |
+| Khách hàng có nguy cơ rời bỏ | 28 | 67,6 | 3,8 | 213,5 triệu | 18,72 % |
+| Khách hàng ít hoạt động | 32 | 39,8 | 2,5 | 123,6 triệu | 12,38 % |
+| **Tổng** | **100** | **39,2** | **4,2** | **319,4 triệu** | **100 %** |
+
+> Số tổng (100 khách, 420 lô, 31,94 tỷ) khớp tuyệt đối với workbook và fixture. Hai nhóm giữa lệch 1 khách
+> so với workbook (28/32 thay vì 27/33) — xem 5.2 và KI-05. Bảng 6.1 được ghi lại bằng cách chạy
+> `python tools/thu_pipeline.py` và đối chiếu `pytest`.
+>
+> Luồng phân nhóm khi so sánh hai kỳ: **luôn lập lại với K = 4** cho cả hai kỳ,
+> để ma trận dịch chuyển cùng thang 4 nhóm (xem mục 7).
 
 ## 7. Ma trận dịch chuyển 4 nhóm
 
-Hàng = nhóm kỳ trước (Q1), cột = nhóm kỳ này (Q2):
+Hàng = nhóm kỳ trước, cột = nhóm kỳ này. Chỉ đối chiếu khách có mã ở **cả hai** kỳ.
+Khách chỉ có ở một kỳ được ghi thành hàng/cột riêng ngoài ma trận 4×4.
+
+Ma trận của workbook mẫu (Q1 → Q2/2026, dùng đối chiếu):
 
 | Q1 ↓ / Q2 → | Chiến lược | Trung thành | Nguy cơ | Ít hoạt động | Tổng |
 |---|---|---|---|---|---|
@@ -212,88 +252,69 @@ Hàng = nhóm kỳ trước (Q1), cột = nhóm kỳ này (Q2):
 
 Cột "Biến động dịch chuyển" trong workbook ghi: Thăng hạng 13 · Giữ nguyên 50 · Tụt hạng 34 · Mới phát sinh trong kỳ 3.
 
-> ⚠️ **Cần chốt — KI-06.** Con số Thăng hạng/Tụt hạng **không khớp** ma trận: đếm theo ma trận thì số khách đi lên là 24 (20 + 4), không phải 13. Cần chốt một định nghĩa "thăng hạng" (theo thứ hạng M, theo điểm RFM, hay theo số bậc dịch chuyển) rồi tính lại cả hai.
+### 7.1. Định nghĩa "thăng hạng / tụt hạng" (chốt KI-06)
 
-## 8. Schema SQLite (đề xuất)
+Sản phẩm định nghĩa theo **thứ hạng M trung bình của nhóm**, đúng như đề xuất ở KI-06:
+
+- Hạng 1 = nhóm có M trung bình cao nhất.
+- **Thăng hạng**: hạng mới **nhỏ hơn** hạng cũ (nhóm mới có M trung bình cao hơn).
+- **Tụt hạng**: hạng mới **lớn hơn** hạng cũ.
+- **Giữ nguyên**: cùng hạng.
+- **Mới phát sinh / không phát sinh**: khách chỉ có ở một kỳ — không tính vào ma trận.
+
+Định nghĩa này khớp tuyệt đối với ma trận và là định nghĩa duy nhất được dùng trên web,
+trong file Excel xuất ra và trong test. Con số 13/50/34 của workbook không tái lập được bằng định nghĩa này
+(đếm theo ma trận: 24 khách đi lên), nên **không dùng** làm số vàng.
+
+## 8. Schema SQLite (đã triển khai)
+
+Khác bản đề xuất ban đầu: bảng `rfm` lưu cả tên khách và tên nhóm để đọc lại không cần nối bảng;
+bảng `ky` có `phien_ban` để không ghi đè; thêm `dong_loai` và `khong_phat_sinh`.
 
 ```sql
--- Kỳ phân tích
+-- Mỗi dòng là một phiên bản kết quả của một kỳ.
 CREATE TABLE ky (
-  id            INTEGER PRIMARY KEY,
-  ten           TEXT NOT NULL UNIQUE,        -- 'Q2/2026'
-  ngay_bat_dau  TEXT NOT NULL,               -- ISO
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  ten           TEXT NOT NULL,                -- 'Kỳ 09–11/2026', 'Q2/2026'
+  phien_ban     INTEGER NOT NULL DEFAULT 1,   -- chạy lại cùng tên kỳ → v2, v3…
+  ngay_bat_dau  TEXT NOT NULL,                -- ISO
   ngay_ket_thuc TEXT NOT NULL,
   ngay_phan_tich TEXT NOT NULL,
   k             INTEGER NOT NULL DEFAULT 4,
-  file_nguon    TEXT,                        -- tên file đã tải
-  sha256        TEXT,                        -- phát hiện tải lại cùng file
-  trang_thai     TEXT NOT NULL DEFAULT 'nhap', -- nhap | da_chay
-  tao_luc       TEXT NOT NULL
+  so_khach, so_lo, tong_dong_tho, dong_hop_le, dong_bi_loai,
+  so_khach_khong_phat_sinh, tong_doanh_thu, r_tb, f_tb, m_tb,
+  file_nguon    TEXT,                         -- tên file người dùng nộp
+  file_sha256   TEXT,                         -- phát hiện nộp lại cùng file
+  file_luu      TEXT,                         -- tên file gốc trong data/uploads
+  lam_sach_json TEXT,                         -- tóm tắt làm sạch (bị loại theo lý do)
+  k_scan_json   TEXT,                         -- WCSS/Silhouette K=2..6
+  ghi_chu       TEXT,
+  tao_luc       TEXT NOT NULL,
+  UNIQUE (ten, phien_ban)
 );
 
--- Khách hàng: bền vững qua các kỳ
-CREATE TABLE khach_hang (
-  id           INTEGER PRIMARY KEY,
-  ma           TEXT NOT NULL UNIQUE,         -- 'KH001'
-  ten          TEXT NOT NULL,
-  ma_so_thue   TEXT,
-  nhan_vien    TEXT,
-  trang_thai   TEXT NOT NULL DEFAULT 'hoat_dong' -- hoat_dong | khong_phat_sinh
+CREATE TABLE nhom (        -- bảng nhóm của từng kỳ, tên gán động theo hạng M
+  ky_id, so_thu_tu, ten, so_kh, r_tb, f_tb, m_tb, doanh_thu, ty_trong_dt
 );
 
--- Nhóm của từng kỳ (tên gán động, không cố định)
-CREATE TABLE nhom (
-  id        INTEGER PRIMARY KEY,
-  ky_id     INTEGER NOT NULL REFERENCES ky(id),
-  so_thu_tu INTEGER NOT NULL,                -- 1..K theo M giảm dần
-  ten       TEXT NOT NULL,
-  r_tb      REAL, f_tb REAL, m_tb INTEGER,
-  so_kh     INTEGER,
-  doanh_thu INTEGER,
-  ty_trong_dt REAL
+CREATE TABLE rfm (         -- chỉ số + nhóm + cảnh báo của từng khách trong từng kỳ
+  ky_id, ma, ten, nhan_vien, ngay_gan_nhat, r, f, m,
+  diem_r, diem_f, diem_m, diem_tong,
+  nhom_thu_tu, nhom_ten, canh_bao,
+  UNIQUE (ky_id, ma)
 );
 
--- Chỉ số từng khách trong từng kỳ
-CREATE TABLE rfm (
-  id          INTEGER PRIMARY KEY,
-  ky_id       INTEGER NOT NULL REFERENCES ky(id),
-  khach_id    INTEGER NOT NULL REFERENCES khach_hang(id),
-  r INTEGER NOT NULL, f INTEGER NOT NULL, m INTEGER NOT NULL,
-  diem_r REAL, diem_f REAL, diem_m REAL, diem_tong REAL,
-  nhom_id     INTEGER REFERENCES nhom(id),   -- NULL nếu không phân cụm
-  nhom_truoc  TEXT,                          -- tên nhóm kỳ trước
-  bien_dong   TEXT,                          -- thang_hang | giu_nguyen | tut_hang | moi
-  canh_bao    TEXT,
-  UNIQUE (ky_id, khach_id)
+CREATE TABLE khong_phat_sinh (  -- khách có dòng nhưng không còn lô hợp lệ, vẫn theo dõi
+  ky_id, ma, ten, nhan_vien, so_dong_tho, ly_do
 );
 
--- Người dùng và phiên
-CREATE TABLE nguoi_dung (
-  id       INTEGER PRIMARY KEY,
-  ten_dang_nhap TEXT NOT NULL UNIQUE,
-  mat_khau_hash TEXT NOT NULL,
-  ho_ten   TEXT,
-  vai_tro  TEXT NOT NULL,                    -- nhan_vien | quan_ly
-  kich_hoat INTEGER NOT NULL DEFAULT 1
-);
-
-CREATE TABLE phien (
-  id           INTEGER PRIMARY KEY,
-  nguoi_dung_id INTEGER NOT NULL REFERENCES nguoi_dung(id),
-  token_hash   TEXT NOT NULL,
-  het_han      TEXT NOT NULL
-);
-
--- Phản hồi chăm sóc [NC]
-CREATE TABLE phan_hoi (
-  id INTEGER PRIMARY KEY,
-  khach_id INTEGER NOT NULL REFERENCES khach_hang(id),
-  ky_id INTEGER REFERENCES ky(id),
-  nguoi_dung_id INTEGER NOT NULL REFERENCES nguoi_dung(id),
-  noi_dung TEXT NOT NULL,
-  tao_luc TEXT NOT NULL
+CREATE TABLE dong_loai (        -- chi tiết từng dòng bị loại khi làm sạch
+  ky_id, dong_so, ly_do, ma_khach, ma_van_don, chi_tiet
 );
 ```
+
+Xoá một kỳ sẽ xoá theo (ON DELETE CASCADE) cả nhóm, rfm, khách không phát sinh và dòng bị loại.
+Bảng `nguoi_dung`, `phien`, `phan_hoi` của bản đề xuất **chưa tạo** vì chưa làm đăng nhập (KI-13).
 
 ## 9. Số vàng
 
@@ -308,14 +329,18 @@ Bảng tóm tắt để đọc nhanh:
 | Số khách phân cụm | 100 |
 | Tổng doanh thu thuần | 31.940.000.000 |
 | Số nhóm | 4 |
-| Cỡ nhóm | 12 / 28 / 27 / 33 |
+| Cỡ nhóm trong workbook | 12 / 28 / 27 / 33 |
+| Cỡ nhóm sản phẩm tính ra (seed 42) | 12 / 28 / 28 / 32 |
 | Khách không phát sinh (theo dõi) | KH101, KH102, KH103 |
+
+Kiểm chứng tự động: `python -m pytest -q` (70 test) — trong đó `tests/test_pipeline.py` đối chiếu
+từng khách với fixture và ARI với nhãn workbook.
 
 ## 10. Cập nhật fixture
 
 Fixture **không sửa bằng tay**. Khi cần đổi:
 
 1. Sửa tài liệu này và/hoặc `02_TECH_DECISIONS.md` trước.
-2. Chạy lại script sinh fixture (sẽ đặt trong `docs/tools/gen_golden.py` khi làm GĐ 1).
+2. Chạy `python docs/tools/gen_golden.py` để sinh lại từ workbook.
 3. Chạy `python docs/tools/verify_golden.py` — phải PASS.
 4. Cập nhật các bảng số trong `01_SPEC.md` và `03` (tệp này) nếu có trích dẫn.

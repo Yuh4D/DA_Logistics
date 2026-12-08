@@ -1,0 +1,8 @@
+# Thư viện chạy ứng dụng — cài bằng:  python -m pip install -r requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+openpyxl>=3.1
+xlrd>=2.0            # đọc file .xls cũ
+scikit-learn>=1.5     # K-Means, Silhouette
+tzdata>=2024.1        # để zoneinfo biết múi giờ Asia/Saigon trên Windows

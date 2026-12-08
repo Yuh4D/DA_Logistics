@@ -24,9 +24,17 @@ dist/
 
 # Dữ liệu phát sinh khi chạy
 app.db
+app.db-shm
+app.db-wal
 *.sqlite3
+data/uploads/
+data/tmp/
 uploads/
 output/
+
+# File mẫu sinh tự động và ảnh kiểm tra giao diện
+data/mau/
+tools/anh/
 
 # Hệ điều hành / IDE
 .DS_Store

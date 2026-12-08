@@ -1,0 +1,6 @@
+# Thư viện phục vụ kiểm thử và kiểm tra giao diện (không cần khi chỉ chạy web).
+-r requirements.txt
+pytest>=8
+httpx>=0.27
+playwright>=1.45     # dùng cho tools/kiem_tra_giao_dien.py
+xlwt>=1.3            # dùng để sinh file .xls trong test

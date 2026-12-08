@@ -5,7 +5,8 @@
 
 **Dự án:** Web phân khúc khách hàng RFM + K-Means cho Phòng Kinh doanh — Công ty CP Logistics U&I.
 **Mục đích:** sản phẩm minh hoạ cho khoá luận *"Phân tích thực trạng quản trị khách hàng và đề xuất mô hình phân khúc khách hàng theo RFM kết hợp K-Means"*.
-**Kỳ báo cáo đang dùng:** **Q2/2026**, ngày phân tích **2026-06-30**.
+**Trạng thái:** đã chạy được toàn bộ quy trình — tải file → làm sạch → RFM → K-Means → lưu kỳ → so sánh hai kỳ → xuất Excel.
+**Kỳ đang có trong CSDL demo:** `Kỳ 06–08/2026` và `Kỳ 09–11/2026` (dữ liệu mẫu sinh tự động, xem README mục 8). Kỳ là do người dùng khai báo khi tải file, không cố định trong mã.
 
 ---
 
@@ -27,31 +28,33 @@
 |---|---|---|---|
 | — | [`AGENTS.md`](../AGENTS.md) | Quy ước làm việc, luật cập nhật tài liệu | Có hiệu lực |
 | 00 | `00_INDEX.md` | Tệp này — mục lục và bảng tiến độ | Có hiệu lực |
-| 01 | `01_SPEC.md` | Đặc tả: bối cảnh, người dùng, phạm vi CB/NC, tiêu chí hoàn thành | Đã dựng, chờ chốt phạm vi |
-| 02 | `02_TECH_DECISIONS.md` | Quyết định công nghệ kèm trạng thái | Còn 3 mục `Cần chốt` |
-| 03 | `03_DATA_CONTRACT.md` | Cột dữ liệu, quy tắc làm sạch, công thức RFM/chuẩn hoá/phân cụm, schema SQLite | Còn 2 mục `Cần chốt` |
-| 04 | `04_ROADMAP.md` | 5 giai đoạn, checklist hoàn thiện từng giai đoạn | Đã dựng |
-| 05 | `05_API_CONTRACT.md` | Endpoint, mã lỗi, ví dụ request/response | Đề xuất |
-| 06 | `06_KNOWN_ISSUES.md` | Vấn đề đang mở, phân mức BLOCKER/MAJOR/MINOR | Có hiệu lực |
+| 01 | `01_SPEC.md` | Đặc tả: bối cảnh, người dùng, phạm vi CB/NC, 7 màn, tiêu chí hoàn thành | Đã chốt phạm vi |
+| 02 | `02_TECH_DECISIONS.md` | Quyết định công nghệ kèm trạng thái | Đã chốt (còn T9 đăng nhập) |
+| 03 | `03_DATA_CONTRACT.md` | Cột dữ liệu, quy tắc làm sạch, công thức RFM/chuẩn hoá/phân cụm, schema SQLite | Đã chốt, khớp mã |
+| 04 | `04_ROADMAP.md` | 6 giai đoạn, checklist hoàn thiện từng giai đoạn | Có hiệu lực |
+| 05 | `05_API_CONTRACT.md` | Endpoint, mã lỗi, ví dụ request/response | Đã triển khai |
+| 06 | `06_KNOWN_ISSUES.md` | Vấn đề đang mở, phân mức BLOCKER/MAJOR/MINOR + cách đã xử lý | Có hiệu lực |
 | — | `fixtures/golden.json` | Số vàng máy đọc được, sinh từ workbook | Có hiệu lực |
 | — | `tools/progress.py` | Đếm checklist, cập nhật bảng tiến độ bên dưới | Có hiệu lực |
 | — | `tools/verify_golden.py` | Kiểm tra workbook còn khớp số vàng | Có hiệu lực |
 | — | `nguon/*.txt` | Tài liệu gốc (bản mô tả, chương 3, câu trả lời chốt) | Chỉ tham khảo |
+| — | `../README.md` | Hướng dẫn chạy, luồng sử dụng, cấu trúc mã, xử lý sự cố | Có hiệu lực |
 
 ## 3. Tiến độ
 
 <!-- TIEN-DO:START -->
 | Giai đoạn | Tệp | Xong | Tổng | % |
 |---|---|---:|---:|---:|
-| GĐ 0 — Khung dự án | `phase0_setup.md` | 7 | 17 | 41% |
-| GĐ 1 — Lõi tính toán | `phase1_data_pipeline.md` | 0 | 39 | 0% |
-| GĐ 2 — API và lưu kỳ | `phase2_api.md` | 0 | 29 | 0% |
-| GĐ 3 — Giao diện | `phase3_ui.md` | 0 | 15 | 0% |
-| GĐ 4 — Đăng nhập, xuất Excel | `phase4_auth_export.md` | 0 | 37 | 0% |
-| **Tổng** | | **7** | **137** | **5%** |
+| GĐ 0 — Khung dự án | `phase0_setup.md` | 11 | 11 | 100% |
+| GĐ 1 — Lõi tính toán | `phase1_data_pipeline.md` | 23 | 23 | 100% |
+| GĐ 2 — API và lưu kỳ | `phase2_api.md` | 19 | 19 | 100% |
+| GĐ 3 — Giao diện | `phase3_ui.md` | 15 | 15 | 100% |
+| GĐ 4 — Đăng nhập, xuất Excel | `phase4_auth_export.md` | 6 | 13 | 46% |
+| GĐ 5 — Tải dữ liệu, so sánh, lịch sử | `phase5_tai_du_lieu_so_sanh.md` | 23 | 23 | 100% |
+| **Tổng** | | **97** | **104** | **93%** |
 
 > Bảng này do `python docs/tools/progress.py --write` sinh ra; đừng sửa tay.
-> Cập nhật lần cuối: 2026-12-07 23:28
+> Cập nhật lần cuối: 2026-12-08 21:37
 <!-- TIEN-DO:END -->
 
 ## 4. Quy ước số liệu

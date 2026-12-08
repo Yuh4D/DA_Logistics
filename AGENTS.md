@@ -44,13 +44,15 @@ Chạy và dán kết quả thật:
 ```powershell
 python docs/tools/progress.py          # tiến độ theo checklist
 python docs/tools/verify_golden.py     # số vàng còn khớp workbook không
-pytest -q                              # khi đã có test
+python -m pytest -q                    # bộ test (hiện 70 test)
+python tools/kiem_tra_giao_dien.py     # chụp ảnh 7 màn, kiểm lỗi console (cần máy chủ đang chạy)
 ```
 
-Không được nói "đã xong" khi một trong ba lệnh trên đang đỏ.
+Không được nói "đã xong" khi một trong bốn lệnh trên đang đỏ.
 
 ## 6. Ranh giới
 
 - Đây là dự án độc lập với repo Comink; không áp dụng Clean Architecture của Comink.
-- Giữ đúng 5 màn hiện có của `demo/index.html` cho tới khi có màn mới được chốt trong `01_SPEC.md`.
+- Giao diện vận hành là `web/` với **7 màn** đã chốt trong `01_SPEC.md` mục 4.11. `demo/index.html` chỉ còn là bản mẫu thiết kế ban đầu, không dùng để vận hành.
 - Người dùng cuối không biết lập trình: thông báo lỗi phải là tiếng Việt dễ hiểu, không phải stack trace.
+- Không thêm thư viện frontend có bước build; giao diện phải mở được khi chỉ có Python.
