@@ -49,12 +49,12 @@
 | GĐ 1 — Lõi tính toán | `phase1_data_pipeline.md` | 23 | 23 | 100% |
 | GĐ 2 — API và lưu kỳ | `phase2_api.md` | 19 | 19 | 100% |
 | GĐ 3 — Giao diện | `phase3_ui.md` | 15 | 15 | 100% |
-| GĐ 4 — Đăng nhập, xuất Excel | `phase4_auth_export.md` | 6 | 13 | 46% |
+| GĐ 4 — Đăng nhập, xuất Excel | `phase4_auth_export.md` | 10 | 17 | 59% |
 | GĐ 5 — Tải dữ liệu, so sánh, lịch sử | `phase5_tai_du_lieu_so_sanh.md` | 23 | 23 | 100% |
-| **Tổng** | | **97** | **104** | **93%** |
+| **Tổng** | | **101** | **108** | **94%** |
 
 > Bảng này do `python docs/tools/progress.py --write` sinh ra; đừng sửa tay.
-> Cập nhật lần cuối: 2026-12-08 21:37
+> Cập nhật lần cuối: 2026-12-08 21:52
 <!-- TIEN-DO:END -->
 
 ## 4. Quy ước số liệu

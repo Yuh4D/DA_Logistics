@@ -2,6 +2,7 @@
 """Kiểm tra hợp đồng API: tải dữ liệu, lưu kỳ, đọc kết quả, so sánh, xuất Excel."""
 from __future__ import annotations
 
+import base64
 import io
 from datetime import date, timedelta
 
@@ -68,6 +69,27 @@ def test_health(client):
     r = client.get("/health")
     assert r.status_code == 200
     assert r.json()["ok"] is True
+
+
+def test_mat_khau_chia_se_khi_dat_bien_moi_truong(client, monkeypatch):
+    """Chế độ chia sẻ qua Internet: có RFM_SHARE_TOKEN thì mọi trang đòi mật khẩu."""
+    monkeypatch.setenv("RFM_SHARE_TOKEN", "abc123")
+    try:
+        assert client.get("/").status_code == 401
+        assert client.get("/api/ky").status_code == 401
+        # /health vẫn mở để script chia sẻ kiểm tra máy chủ đã lên chưa.
+        assert client.get("/health").status_code == 200
+
+        sai = {"Authorization": "Basic " + base64.b64encode(b"ai:sai").decode()}
+        assert client.get("/", headers=sai).status_code == 401
+
+        dung = {"Authorization": "Basic " + base64.b64encode(b"ai:abc123").decode()}
+        assert client.get("/", headers=dung).status_code == 200
+        assert client.get("/api/ky", headers=dung).status_code == 200
+    finally:
+        monkeypatch.delenv("RFM_SHARE_TOKEN", raising=False)
+    # Bỏ biến môi trường thì ứng dụng trở lại không mật khẩu (chạy trên máy mình).
+    assert client.get("/").status_code == 200
 
 
 def test_moi_endpoint_ky_bao_loi_tieng_viet(client):

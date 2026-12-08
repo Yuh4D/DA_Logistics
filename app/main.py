@@ -6,12 +6,15 @@ Hoặc:  .\\run.ps1   (mở sẵn trình duyệt)
 """
 from __future__ import annotations
 
+import base64
+import hmac
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import __version__, config, db
@@ -21,6 +24,26 @@ from .services.storage import LoiLuuTru
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("rfm")
+
+
+def _kiem_tra_mat_khau_chia_se(request: Request) -> bool:
+    """So mật khẩu trong header Basic Auth với biến môi trường RFM_SHARE_TOKEN.
+
+    Chỉ dùng khi chia sẻ tạm qua Internet (xem chia-se.ps1). Máy cục bộ không đặt
+    biến này thì ứng dụng không có mật khẩu, đúng như KI-13 mô tả.
+    """
+    mat_khau_dung = os.environ.get("RFM_SHARE_TOKEN", "").strip()
+    if not mat_khau_dung:
+        return True
+    header = request.headers.get("authorization", "")
+    if not header.lower().startswith("basic "):
+        return False
+    try:
+        tho = base64.b64decode(header[6:]).decode("utf-8")
+    except (ValueError, UnicodeDecodeError):
+        return False
+    _, _, mat_khau = tho.partition(":")
+    return hmac.compare_digest(mat_khau, mat_khau_dung)
 
 @asynccontextmanager
 async def _vong_doi(_app: FastAPI):
@@ -58,6 +81,19 @@ app = FastAPI(
 
 app.include_router(ky.router)
 app.include_router(tai_lieu.router)
+
+
+@app.middleware("http")
+async def _cong_mat_khau_chia_se(request: Request, call_next):
+    """Khi chia sẻ qua Internet, đòi mật khẩu ở mọi đường dẫn trừ /health."""
+    if request.url.path != "/health" and not _kiem_tra_mat_khau_chia_se(request):
+        return Response(
+            status_code=401,
+            headers={"WWW-Authenticate": 'Basic realm="U&I RFM", charset="UTF-8"'},
+            content="Cần mật khẩu để xem trang này.",
+            media_type="text/plain; charset=utf-8",
+        )
+    return await call_next(request)
 
 
 @app.get("/health", tags=["Vận hành"], summary="Kiểm tra máy chủ còn sống")

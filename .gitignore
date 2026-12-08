@@ -36,6 +36,9 @@ output/
 data/mau/
 tools/anh/
 
+# Công cụ tải về khi cần (cloudflared cho chế độ chia sẻ qua Internet)
+tools/bin/
+
 # Hệ điều hành / IDE
 .DS_Store
 Thumbs.db

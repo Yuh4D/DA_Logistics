@@ -30,3 +30,10 @@ Ghi tại `06_KNOWN_ISSUES.md` KI-13 để không quên.
 
 1. Đăng nhập theo vai trò (T9) — là toàn bộ phần còn thiếu của GĐ 4.
 2. [NC] Phản hồi chăm sóc và xuất PDF.
+
+## 4. Chia sẻ tạm khi chưa có đăng nhập — đã làm
+
+- [x] `chia-se.ps1` mở chế độ cùng mạng (bind `0.0.0.0`, in địa chỉ LAN) — kiểm chứng: `.\chia-se.ps1 -Port 8125` rồi `curl http://192.168.1.72:8125/` → 200
+- [x] `chia-se.ps1 -Internet` dựng đường hầm Cloudflare, in link công khai + mật khẩu — kiểm chứng: chạy thật, `curl` link công khai không có mật khẩu → 401, có mật khẩu → 200
+- [x] Lớp mật khẩu chung qua `RFM_SHARE_TOKEN` (Basic Auth), `/health` để mở cho script kiểm tra — kiểm chứng: `pytest -k mat_khau_chia_se`
+- [x] Tài liệu cách chia sẻ và cảnh báo đây **không phải** phân quyền — kiểm chứng: `README.md` mục 9, `06_KNOWN_ISSUES.md` KI-13

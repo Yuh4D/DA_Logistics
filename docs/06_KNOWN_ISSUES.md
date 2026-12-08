@@ -244,6 +244,11 @@ chưa có bảng `nguoi_dung`, chưa có trang đăng nhập, mọi người m�
 **Cách xử lý dự kiến:** bám theo T9 (session cookie + `scrypt`), thêm bảng `nguoi_dung`/`phien`, endpoint `/api/auth/login|logout|me`,
 và lọc theo `nhan_vien` ở tầng service (không lọc ở client). Đây là toàn bộ GĐ 4 còn lại.
 
+> ◐ **Giảm nhẹ rủi ro (2026-12-08):** khi chia sẻ tạm qua Internet bằng `chia-se.ps1 -Internet`, biến môi trường
+> `RFM_SHARE_TOKEN` bật một lớp **mật khẩu chung** (HTTP Basic Auth) cho mọi đường dẫn trừ `/health`.
+> Đây **không phải phân quyền**: ai có mật khẩu đều xem và thao tác được mọi thứ. Ứng dụng chạy trên máy mình
+> (không đặt biến này) vẫn không có mật khẩu như cũ. `chia-se.ps1` sinh mật khẩu ngẫu nhiên mỗi lần chạy.
+
 ### KI-14 — Một máy, một người dùng, SQLite · **MINOR**
 
 Ứng dụng chạy bằng `uvicorn` một tiến trình với SQLite. Không có khoá phân tán, không có hàng đợi; hai người bấm lưu cùng lúc vẫn

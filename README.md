@@ -178,7 +178,52 @@ Số vàng của pipeline (tính từ `data/du-lieu-mau-Q2-2026.xlsx`):
 
 ---
 
-## 9. Xử lý sự cố
+## 9. Chia sẻ cho người khác xem thử
+
+Có ba cách, tuỳ bạn của bạn ở đâu. Cả hai cách đầu đều dùng chung một file `chia-se.ps1`.
+
+### Cách 1 — Bạn ấy ngồi cùng mạng Wi-Fi (nhanh nhất)
+
+```powershell
+.\chia-se.ps1
+```
+
+Script in ra một địa chỉ dạng `http://192.168.1.72:8000` — gửi nguyên dòng đó. Bạn ấy mở là xong, không cần cài gì.
+Lần đầu Windows có thể hỏi tường lửa: bấm **Allow access**. Nếu vẫn không vào được, chạy lệnh sau bằng quyền Administrator:
+
+```powershell
+New-NetFirewallRule -DisplayName 'U&I RFM' -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow
+```
+
+### Cách 2 — Bạn ấy ở xa, khác mạng (cần Internet)
+
+```powershell
+.\chia-se.ps1 -Internet
+```
+
+Script tự tải `cloudflared` (khoảng 53 MB, chỉ lần đầu), mở một **đường hầm Cloudflare** rồi in ra:
+
+```
+Link:      https://abc-def-ghi.trycloudflare.com
+Mật khẩu:  x7k2m9pq
+```
+
+Gửi cả hai dòng. Khi bạn ấy mở link, trình duyệt hỏi tên đăng nhập — nhập gì cũng được, mật khẩu là dòng thứ hai.
+Muốn đặt mật khẩu cố định: `.\chia-se.ps1 -Internet -MatKhau matkhau123`.
+
+> **Link chỉ sống khi cửa sổ PowerShell còn mở.** Xem xong nhấn `Ctrl + C` là link chết ngay — an toàn.
+> Mật khẩu này chỉ bảo vệ đường truyền khi chia sẻ; dữ liệu vẫn nên là dữ liệu mẫu/đã làm sạch, vì trong web chưa có phân quyền theo vai trò.
+
+### Cách 3 — Gửi nguyên bộ cho bạn ấy tự chạy
+
+Nén cả thư mục `UandI-RFM-web` (bỏ `app.db`, `data/uploads`, `.venv` nếu có) rồi gửi. Bạn ấy cần cài Python 3.12+ và chạy `run.bat`.
+Cách này hợp khi máy bạn ấy không truy cập được vào máy bạn, hoặc muốn giữ lại để xem lâu dài.
+
+Nếu chỉ cần gửi **kết quả**, khỏi chia sẻ web: dùng nút *Xuất Excel* ở màn Tổng quan, Danh sách khách hàng hoặc So sánh — file `.xlsx` gửi qua Zalo/email là mở được ngay.
+
+---
+
+## 10. Xử lý sự cố
 
 | Hiện tượng | Cách xử lý |
 |---|---|
@@ -192,9 +237,9 @@ Số vàng của pipeline (tính từ `data/du-lieu-mau-Q2-2026.xlsx`):
 
 ---
 
-## 10. Giới hạn hiện tại
+## 11. Giới hạn hiện tại
 
-- **Chưa có đăng nhập phân quyền** — mọi người mở web đều thấy toàn bộ dữ liệu. Phần này nằm ở GĐ 4 của lộ trình, chưa làm.
+- **Chưa có đăng nhập phân quyền theo vai trò** — mọi người mở web đều thấy toàn bộ dữ liệu. Khi chia sẻ qua Internet, `chia-se.ps1` có thêm một lớp mật khẩu chung (biến `RFM_SHARE_TOKEN`), nhưng đó không phải phân quyền: ai có mật khẩu đều xem và thao tác được mọi thứ. Phân quyền đầy đủ nằm ở GĐ 4, chưa làm.
 - Ứng dụng chạy một máy, một người dùng tại một thời điểm (SQLite). Chưa dành cho nhiều người truy cập đồng thời qua mạng LAN.
 - Chưa xuất PDF, chưa ghi phản hồi chăm sóc (mức [NC] trong đặc tả).
 - Bộ dữ liệu mẫu của công ty có vài điểm chưa thống nhất với báo cáo Chương 3 — xem `docs/06_KNOWN_ISSUES.md`.

@@ -12,7 +12,7 @@
 | Tiền | Số nguyên, đơn vị **đồng** |
 | Phân trang | `?trang=1&moi_trang=50`, trả kèm `tong` |
 | Lỗi | HTTP status + body `{ "ma_loi": "...", "thong_bao": "...", "chi_tiet": {...} }` |
-| Xác thực | **Chưa có** — ứng dụng chạy nội bộ một máy (xem KI-13) |
+| Xác thực | **Chưa có** — ứng dụng chạy nội bộ một máy (xem KI-13). Khi đặt biến `RFM_SHARE_TOKEN` (chế độ chia sẻ tạm qua Internet), mọi đường dẫn trừ `/health` trả **401** kèm header `WWW-Authenticate: Basic` nếu sai mật khẩu |
 
 ### Bảng mã lỗi
 
