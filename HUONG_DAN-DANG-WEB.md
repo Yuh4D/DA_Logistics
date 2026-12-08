@@ -114,6 +114,8 @@ Từ đó mở link sẽ thấy hộp thoại đăng nhập của trình duyệt
 | Hiện tượng | Cách xử lý |
 |---|---|
 | Render báo **Build failed** | Vào tab **Logs** xem dòng đỏ. Thường do repo thiếu `requirements.txt` hoặc thiếu thư mục `data/du-lieu-mau-Q2-2026.xlsx` |
+| Log báo không tìm thấy **Python 3.12.4** | Vào **Environment**, sửa `PYTHON_VERSION` thành `3.12` (hoặc xoá hẳn biến đó để Render dùng bản mặc định) rồi **Save** |
+| Render báo tên service đã được dùng | Sửa `name:` trong `render.yaml` thành tên khác rồi push lại, hoặc đổi tên ngay trên trang Render |
 | Mở link thấy **502** / "Application failed to respond" | Web đang khởi động (gói free ngủ). Đợi 60 giây, tải lại |
 | Trang trắng, không có kỳ nào | Kiểm tra biến `RFM_NAP_DEMO=1` còn đó không; hoặc vào **Logs** xem lỗi |
 | Quên mật khẩu | Sửa `RFM_SHARE_TOKEN` trong **Environment** |
