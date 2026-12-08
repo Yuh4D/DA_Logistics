@@ -22,30 +22,31 @@ Sau khi đăng, bạn vẫn có một link công khai y như Vercel — bạn c�
 
 ---
 
-## 1. Đưa mã nguồn lên GitHub (5 phút)
+## 1. Đưa mã nguồn lên GitHub ✅ đã xong
 
-Render lấy mã từ GitHub, nên cần đưa thư mục dự án lên đó trước. Cách dễ nhất:
+Mã đã nằm tại: **https://github.com/Yuh4D/DA_Logistics** (nhánh `main`, 20 tệp/thư mục ở gốc, có `render.yaml`).
+Bạn có thể bỏ qua bước này và sang mục 2.
+
+<details>
+<summary>Nếu sau này cần làm lại trên máy khác (bấm để xem)</summary>
 
 1. Tải **GitHub Desktop**: https://desktop.github.com → cài → mở.
-2. Bấm **Sign in to GitHub.com** → tạo tài khoản miễn phí nếu chưa có.
-3. Menu **File → Add local repository…** → chọn thư mục `D:\DA_logistics\UandI-RFM-web` → **Add**.
-4. Bấm **Publish repository** (góc trên bên phải):
-   - Name: `uandi-rfm`
-   - Bỏ tick **Keep this code private** nếu muốn repo công khai (repo private vẫn triển khai được).
-   - Bấm **Publish repository**.
+2. **Sign in to GitHub.com** bằng tài khoản `Yuh4D`.
+3. **File → Add local repository…** → chọn thư mục `D:\DA_logistics\UandI-RFM-web` → **Add**.
+4. **Publish repository** → Name: `DA_Logistics` → **Publish**.
 
-Xong. Mã đã nằm trên GitHub.
-
-> Đã quen dòng lệnh thì: `git remote add origin https://github.com/<tài-khoản>/uandi-rfm.git` rồi `git push -u origin main`.
+</details>
 
 ---
 
 ## 2. Tạo web trên Render (5 phút)
 
-1. Vào https://render.com → **Get Started** → **GitHub** → cho phép Render đọc repo vừa tạo.
+1. Vào https://render.com → **Get Started** → **GitHub** → cho phép Render đọc repo.
 2. Bấm **New +** → **Blueprint**.
-3. Chọn repo `uandi-rfm` → **Connect**.
+3. Chọn repo **DA_Logistics** → **Connect**.
 4. Render đọc tệp `render.yaml` có sẵn trong dự án và hiện một service tên `uandi-rfm` → bấm **Apply**.
+   Nếu Render báo tên `uandi-rfm` đã có người dùng: sửa dòng `name: uandi-rfm` trong `render.yaml` thành tên khác
+   (ví dụ `da-logistics-rfm`), commit rồi bấm **Apply** lại.
 5. Đợi build khoảng **3–5 phút** (lần đầu cài thư viện). Khi trạng thái chuyển **Live**, bấm vào link dạng:
 
    ```
