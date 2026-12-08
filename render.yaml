@@ -1,0 +1,27 @@
+# Cấu hình triển khai trên Render (https://render.com) — miễn phí, không cần thẻ.
+# Render đọc tệp này để biết cách cài và chạy web: New → Blueprint → chọn repo này.
+services:
+  - type: web
+    name: uandi-rfm
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # Đĩa của gói miễn phí là tạm: mỗi lần khởi động lại, CSDL trống thì tự nạp
+      # hai kỳ mẫu để người xem không gặp màn hình trắng.
+      - key: RFM_NAP_DEMO
+        value: "1"
+      - key: RFM_DB
+        value: /tmp/app.db
+      - key: RFM_DATA
+        value: /tmp/data
+      # Muốn có mật khẩu khi chia sẻ công khai: bỏ dấu # ở hai dòng dưới và đổi mật khẩu.
+      # - key: RFM_SHARE_TOKEN
+      #   value: doi-mat-khau-nay

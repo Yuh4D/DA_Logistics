@@ -22,6 +22,10 @@ DB_PATH = Path(os.environ.get("RFM_DB", ROOT / "app.db"))
 
 WEB_DIR = ROOT / "web"
 
+# Trên hosting dùng đĩa tạm (Render/Railway): đặt RFM_NAP_DEMO=1 để mỗi lần khởi động
+# mà cơ sở dữ liệu trống thì nạp sẵn hai kỳ mẫu, người xem không gặp màn hình trắng.
+NAP_DEMO = os.environ.get("RFM_NAP_DEMO", "").strip().lower() in ("1", "true", "yes", "co", "có")
+
 # --- Tham số thuật toán (chốt tại docs/02_TECH_DECISIONS.md T14, docs/03 mục 5) ---
 K_MAC_DINH = 4
 K_MIN = 2

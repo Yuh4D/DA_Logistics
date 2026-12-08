@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from . import __version__, config, db
 from .api import ky, tai_lieu
 from .loi import LoiUngDung
+from .services import mau_demo
 from .services.storage import LoiLuuTru
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -52,7 +53,11 @@ async def _vong_doi(_app: FastAPI):
     config.TMP_DIR.mkdir(parents=True, exist_ok=True)
     config.WEB_DIR.mkdir(parents=True, exist_ok=True)
     conn = db.ket_noi()
-    conn.close()
+    try:
+        if config.NAP_DEMO:
+            mau_demo.nap_neu_trong(conn)
+    finally:
+        conn.close()
     _lam_nong_thu_vien()
     log.info("Cơ sở dữ liệu: %s", config.DB_PATH)
     yield

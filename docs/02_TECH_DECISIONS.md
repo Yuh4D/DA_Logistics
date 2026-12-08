@@ -21,6 +21,8 @@
 | T12 | Chạy dev | **`uvicorn app.main:app`** (kèm `run.ps1` / `run.bat`) | Đã chốt | Một lệnh, không Docker; người dùng không cần biết lệnh |
 | T13 | Múi giờ | **Asia/Saigon** | Đã chốt | Ngày phân tích tính theo giờ Việt Nam; `tzdata` bù cho Windows |
 | T14 | `random_state` của K-Means | **42** | Đã chốt | Chạy hai lần ra cùng kết quả; ghi lại để tái lập |
+| T15 | Nơi đăng web công khai | **Render, Python runtime, `render.yaml`** | Đã chốt | Có ổ đĩa thật (dù gói free là đĩa tạm), chạy được Python + SQLite + scikit-learn, miễn phí. Vercel bị loại vì không có ổ đĩa ghi và function giới hạn 250 MB — xem KI-15 |
+| T16 | Tự nạp dữ liệu mẫu khi CSDL trống | **`RFM_NAP_DEMO=1`** (mặc định trên hosting) | Đã chốt | Gói free dùng đĩa tạm: mỗi lần khởi động lại, người xem vẫn thấy hai kỳ mẫu thay vì màn hình trắng |
 
 ## 2. Đã kiểm chứng trên máy phát triển
 

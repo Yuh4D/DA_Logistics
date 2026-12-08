@@ -15,6 +15,9 @@ Không phải thao tác tay bằng Excel. Mọi con số trên màn hình đều
 Lần chạy đầu, `run.bat` tự cài thư viện còn thiếu và nạp sẵn hai kỳ mẫu để mở là thấy kết quả ngay.
 Dừng máy chủ: nhấn `Ctrl + C` trong cửa sổ đen.
 
+> **Muốn đưa lên mạng để ai cũng mở được bằng một link?** Xem [`HUONG_DAN-DANG-WEB.md`](HUONG_DAN-DANG-WEB.md) — đăng bằng Render (miễn phí), có sẵn `render.yaml`.
+> Vercel không dùng được cho web này vì không có ổ đĩa ghi và giới hạn dung lượng function Python (lý do chi tiết ở mục 0 của hướng dẫn đó).
+
 Chạy bằng dòng lệnh nếu muốn xem log:
 
 ```powershell
@@ -181,6 +184,7 @@ Số vàng của pipeline (tính từ `data/du-lieu-mau-Q2-2026.xlsx`):
 ## 9. Chia sẻ cho người khác xem thử
 
 Có ba cách, tuỳ bạn của bạn ở đâu. Cả hai cách đầu đều dùng chung một file `chia-se.ps1`.
+Muốn một link **cố định, mở lúc nào cũng được, không phụ thuộc máy bạn** thì dùng cách 4 (đăng lên Render).
 
 ### Cách 1 — Bạn ấy ngồi cùng mạng Wi-Fi (nhanh nhất)
 
@@ -220,6 +224,11 @@ Nén cả thư mục `UandI-RFM-web` (bỏ `app.db`, `data/uploads`, `.venv` n�
 Cách này hợp khi máy bạn ấy không truy cập được vào máy bạn, hoặc muốn giữ lại để xem lâu dài.
 
 Nếu chỉ cần gửi **kết quả**, khỏi chia sẻ web: dùng nút *Xuất Excel* ở màn Tổng quan, Danh sách khách hàng hoặc So sánh — file `.xlsx` gửi qua Zalo/email là mở được ngay.
+
+### Cách 4 — Đăng lên mạng để có link cố định
+
+Làm theo [`HUONG_DAN-DANG-WEB.md`](HUONG_DAN-DANG-WEB.md): đưa mã lên GitHub rồi bấm vài nút trên Render (miễn phí).
+Kết quả là địa chỉ dạng `https://uandi-rfm.onrender.com` — mở lúc nào cũng được, bạn của bạn không cần biết gì về kỹ thuật, không phụ thuộc máy bạn có bật hay không.
 
 ---
 

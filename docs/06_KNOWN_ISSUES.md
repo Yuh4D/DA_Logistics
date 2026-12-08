@@ -31,6 +31,8 @@
 | KI-12 | Dữ liệu mẫu | Không có dữ liệu thô Q1 | **MINOR** | ✅ Đã xử lý: web so sánh **hai kỳ đã import**, không phụ thuộc cột Q1 của workbook |
 | KI-13 | Đăng nhập | Chưa có đăng nhập / phân quyền theo vai trò | **MAJOR** | ⚠️ Mở — hoãn, xem chi tiết bên dưới |
 | KI-14 | Triển khai | Ứng dụng chạy một máy, SQLite, chưa dành cho nhiều người đồng thời | **MINOR** | ⚠️ Mở — đúng phạm vi "web nội bộ một máy" |
+| KI-15 | Triển khai | Vercel không dùng được cho web này (không có ổ đĩa ghi, function giới hạn 250 MB) | **MINOR** | ✅ Đã chốt: đăng bằng Render, ghi ở `HUONG_DAN-DANG-WEB.md` |
+| KI-16 | Triển khai | Gói free của Render dùng đĩa tạm: dữ liệu tải lên mất khi web khởi động lại | **MINOR** | ⚠️ Mở — chấp nhận cho bản demo; cách khắc phục ghi trong hướng dẫn |
 
 
 ---
@@ -254,6 +256,27 @@ và lọc theo `nhan_vien` ở tầng service (không lọc ở client). Đây l
 Ứng dụng chạy bằng `uvicorn` một tiến trình với SQLite. Không có khoá phân tán, không có hàng đợi; hai người bấm lưu cùng lúc vẫn
 an toàn ở mức giao dịch SQLite nhưng không thiết kế cho tải cao. Đúng phạm vi "web nội bộ, dùng mỗi quý một lần" của đặc tả
 (01 mục 7). Khi cần nhiều người dùng thật, chuyển sang PostgreSQL và thêm đăng nhập (KI-13).
+
+### KI-15 — Vercel không phù hợp với web này · **MINOR**
+
+**Hiện tượng.** Vercel chỉ cho ghi vào `/tmp` (mất sau mỗi lần chạy), và function Python bị giới hạn khoảng 250 MB sau khi giải nén.
+Web này cần ghi SQLite + file tải lên lâu dài, lại phụ thuộc `numpy` 31 MB + `scipy` 110 MB + `scikit-learn` 41 MB ≈ 190 MB.
+
+**Ảnh hưởng.** Nếu cố đăng lên Vercel: dữ liệu kỳ không lưu được, file upload biến mất giữa các lần gọi, build dễ vượt giới hạn.
+
+**Cách xử lý đã chốt.** Đăng bằng **Render** (Python runtime, `render.yaml`, gói free) — xem `HUONG_DAN-DANG-WEB.md`.
+Nếu sau này bắt buộc phải dùng Vercel thì phải viết lại tầng lưu trữ sang Postgres (Neon) + lưu file trên Blob; chưa làm vì
+không cần thiết cho mục tiêu "gửi link cho bạn xem".
+
+### KI-16 — Đĩa tạm trên gói miễn phí · **MINOR**
+
+Gói free của Render khởi động lại web sau 15 phút không truy cập; đĩa (kể cả `/tmp`) bị xoá.
+Vì vậy `render.yaml` đặt `RFM_NAP_DEMO=1`: mỗi lần khởi động mà CSDL trống thì tự nạp lại hai kỳ mẫu.
+Dữ liệu người dùng tải lên trong phiên trước sẽ mất — chấp nhận cho bản demo.
+
+**Khắc phục khi cần giữ dữ liệu:** nâng Starter (7 USD/tháng), thêm Disk mount `/data`, đặt `RFM_DB=/data/app.db` và
+`RFM_DATA=/data`, bỏ `RFM_NAP_DEMO`. Cách này ghi trong `HUONG_DAN-DANG-WEB.md` mục 2.
+
 
 ---
 
